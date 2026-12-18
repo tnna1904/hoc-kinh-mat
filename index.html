@@ -78,6 +78,44 @@ input[type=radio]{width:18px;height:18px;margin-right:6px;vertical-align:middle}
  .row{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Giao diện mới: nền sáng, thẻ bo tròn, xanh dương chủ đạo, nhấn vàng */
+:root{--bg:#F4F7FA;--card:#FFFFFF;--ink:#0B2545;--muted:#56657A;--line:#E1E8F1;--accent:#005EB8;--accent-2:#B45309;--ok:#15803D;--bad:#B91C1C}
+body{background:var(--bg);color:var(--ink)}
+.layout{display:block;min-height:100vh}
+nav#nav{position:sticky;top:0;z-index:20;height:auto;max-height:none;overflow:visible;border:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:blur(8px);padding:12px clamp(16px,4vw,40px)}
+nav#nav .brand{margin:0 0 8px;font-size:17px;font-weight:900;color:var(--ink)}
+nav#nav ul{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}
+nav#nav ul::-webkit-scrollbar{display:none}
+nav a{display:inline-block;padding:8px 13px;border:1px solid transparent;background:transparent;font-size:13px;font-weight:700;border-radius:12px;color:#334155;margin:0}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1040px;margin:0 auto;padding:26px clamp(16px,4vw,40px) 60px;width:100%}
+h1{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+h2{font-weight:900;color:var(--ink)}
+h3{color:var(--ink)}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 10px 30px -18px rgba(11,37,69,.22)}
+.grid .card{margin:0}
+.tip{border-radius:16px;background:#EEF6FF;border-left-width:4px}
+.tip.warn{background:#FFF7E6}
+.btn{background:var(--accent);border-radius:12px;font-weight:800}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid #BFD7F0}
+.lvl.l1{background:#FFF4E0}
+.lvl.l2{background:#E8F7EE}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.fb{border-radius:12px}
+.q{border-top:1px solid var(--line)}
+@media (max-width:760px){
+ nav#nav{padding:10px 12px}
+ nav#nav .brand{font-size:15px;margin-bottom:6px}
+ nav#nav ul{flex-wrap:nowrap}
+ nav a{font-size:12px;padding:7px 11px;border:1px solid var(--line);background:#fff}
+ nav a.on{border-color:var(--accent)}
+ main{padding:16px 14px 48px}
+ h1{font-size:26px}
+ .card{border-radius:20px;padding:16px}
+ .btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -653,7 +691,7 @@ function homeHTML(){
   }).join("");
   const scRows = SCENARIOS.map(s => '<tr><td><a href="#thu-thach">' + esc(s.title) + '</a></td><td>' + scenPct(s.id) + '%</td><td>' + (scenPct(s.id) >= 80 ? 'Đạt' : 'Chưa đạt') + '</td></tr>').join("");
   const examPct = p.exam || 0;
-  return '<h1>Học kính mắt từ A-Z</h1>' +
+  return '<div class="eyebrow">Đào tạo từ số 0 · Cấp S</div><h1>Học kính mắt từ A-Z</h1>' +
     '<p class="muted">Học từng bài, làm bài kiểm tra, tự kiểm, rồi qua sáu thử thách tình huống. Trang này cho bạn biết rõ mình đã đến đâu.</p>' +
     '<div class="card"><h3 style="margin-top:0">Điều kiện "Sẵn sàng tư vấn khách"</h3>' +
     '<ul style="list-style:none;padding:0">' +
