@@ -1,0 +1,16 @@
+{
+  "name": "Học kính mắt từ A-Z",
+  "short_name": "Học kính mắt",
+  "description": "Lộ trình đào tạo nhân viên bán kính mắt: đọc đơn, chiết suất, tròng, lớp phủ, các hãng và thử thách tư vấn khách.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

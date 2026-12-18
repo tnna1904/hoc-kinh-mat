@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học kính mắt từ A-Z</title>
+<meta name="description" content="Lộ trình đào tạo nhân viên bán kính mắt: đọc đơn kính, chiết suất, các loại tròng, lớp phủ, thông tin các hãng và thử thách tư vấn khách.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Học kính mắt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#ffffff;--ink:#1d2430;--muted:#5b6575;--line:#e2dfd6;--accent:#0f766e;--accent-2:#c2410c;--ok:#15803d;--bad:#b91c1c;--radius:12px;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b2029;--ink:#e8ebf0;--muted:#9aa4b2;--line:#2c3440;--accent:#5eead4;--accent-2:#fb923c;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b2029;--ink:#e8ebf0;--muted:#9aa4b2;--line:#2c3440;--accent:#5eead4;--accent-2:#fb923c;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+nav#nav{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px;border-right:1px solid var(--line)}
+.brand{font-weight:800;font-size:18px;margin:0 8px 14px;color:var(--accent)}
+nav a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;margin-bottom:2px}
+nav a:hover{background:var(--card)}
+nav a.on{background:var(--card);border:1px solid var(--line);font-weight:700;color:var(--accent)}
+main{padding:28px clamp(16px,4vw,48px);max-width:960px;width:100%}
+h1{font-size:28px;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{max-width:68ch}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}
+.tip{border-left:4px solid var(--accent);padding:10px 14px;background:var(--card);border-radius:8px;margin:14px 0}
+.tip.warn{border-left-color:var(--accent-2)}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font:inherit;font-weight:600;margin-right:8px;margin-bottom:8px;text-decoration:none;display:inline-block;min-height:44px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q label{display:block;padding:8px 0;cursor:pointer}
+.fb{font-size:14px;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.score{font-weight:700;font-size:18px;margin-bottom:6px}
+.formrow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.status{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lvl{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.lvl.l0{color:var(--muted)}
+.lvl.l1{color:var(--accent-2);border-color:var(--accent-2)}
+.lvl.l2{color:var(--ok);border-color:var(--ok)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.check input{margin-top:6px;width:18px;height:18px}
+.profile{background:var(--bg);border-radius:8px;padding:12px 14px;margin:10px 0}
+.ready{font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:0 4px 4px 0}
+input[type=radio]{width:18px;height:18px;margin-right:6px;vertical-align:middle}
+@media (max-width:760px){
+ .layout{grid-template-columns:1fr}
+ nav#nav{position:sticky;top:0;z-index:5;height:auto;max-height:52vh;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;background:var(--bg)}
+ nav#nav .brand{margin:0 0 8px}
+ nav ul{display:flex;flex-wrap:wrap;gap:6px}
+ nav a{margin:0;padding:8px 10px;font-size:14px;border:1px solid var(--line);background:var(--card)}
+ nav a.on{border-color:var(--accent)}
+ main{padding:20px 16px 40px}
+ h1{font-size:24px}
+ h2{font-size:21px}
+ table{font-size:13px}
+ .btn{width:100%;margin-right:0;text-align:center}
+ .row .btn{width:auto}
+ .row{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="nav" aria-label="Các phần học"></nav>
+<main id="app"></main>
+</div>
+
+<script>
+const MODULES = [
+{
+ id:"m1", short:"1. Mắt & đơn kính", title:"Nền tảng: mắt và đơn kính",
+ intro:"Đọc đúng đơn kính và hiểu mắt khách đang gặp vấn đề gì là nền tảng để không gợi ý sai.",
+ lessons:`
+<h3>Mắt và khúc xạ</h3>
+<p>Mắt đưa ảnh vào võng mạc nhờ giác mạc và thủy tinh thể hội tụ ánh sáng. Khi điểm hội tụ lệch khỏi võng mạc, hình bị mờ. Cận thị thường do nhãn cầu dài hơn bình thường, viễn thị do nhãn cầu ngắn hơn, còn loạn thị do giác mạc hoặc thủy tinh thể cong không đều theo các hướng. Kính chỉ bù phần lệch đó, không chữa nguyên nhân.</p>
+<div class="wrap"><table>
+<tr><th>Tình trạng</th><th>Khách hay nói</th><th>Dấu trên đơn</th><th>Điều cần nhớ</th></tr>
+<tr><td>Cận thị</td><td>Nhìn xa mờ, nhìn gần rõ</td><td>SPH âm (−)</td><td>Tròng mỏng ở giữa, dày ở rìa</td></tr>
+<tr><td>Viễn thị</td><td>Nhìn gần mỏi, khó đọc lâu</td><td>SPH dương (+)</td><td>Tròng dày ở giữa, mỏng ở rìa</td></tr>
+<tr><td>Loạn thị</td><td>Mờ cả xa lẫn gần, nhức đầu</td><td>Có CYL và AXIS</td><td>AXIS luôn đi kèm CYL</td></tr>
+<tr><td>Lão thị</td><td>Đọc sách phải đưa xa ra</td><td>Có ADD (thường từ khoảng 40 tuổi)</td><td>Khách cận có thể vẫn cần ADD</td></tr>
+</table></div>
+<h3>Đọc một đơn kính đầy đủ</h3>
+<div class="wrap"><table>
+<tr><th>Ký hiệu</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+<tr><td>OD</td><td>Mắt phải (oculus dexter)</td><td>OD: −2.00</td></tr>
+<tr><td>OS</td><td>Mắt trái (oculus sinister)</td><td>OS: −1.75</td></tr>
+<tr><td>SPH</td><td>Độ cầu, độ chính để nhìn xa</td><td>−2.00</td></tr>
+<tr><td>CYL</td><td>Độ loạn. Không loạn thì để trống hoặc 0</td><td>−0.75</td></tr>
+<tr><td>AXIS</td><td>Trục của độ loạn, từ 0 đến 180 độ</td><td>180</td></tr>
+<tr><td>ADD</td><td>Độ cộng thêm để nhìn gần</td><td>+2.00</td></tr>
+<tr><td>PD</td><td>Khoảng cách giữa hai đồng tử (mm)</td><td>63</td></tr>
+</table></div>
+<p>Ví dụ: <b>OD −2.00 / −0.75 × 180, OS −1.75 / −0.50 × 10, ADD +2.00, PD 63</b>. Thứ tự đọc luôn là SPH → CYL → AXIS → ADD → PD.</p>
+<h3>Hai cách tóm tắt nhanh</h3>
+<ul>
+<li><b>Độ cầu tương đương (SE):</b> SE = SPH + CYL ÷ 2. Với đơn trên, mắt phải có SE = −2.00 + (−0.75 ÷ 2) = −2.375, làm tròn khoảng −2.38. Dùng để ước lượng nhanh, không thay thế đơn.</li>
+<li><b>Đơn cũ:</b> hỏi khách khám lần cuối khi nào. Thường nên khám lại khoảng 1 đến 2 năm, và sớm hơn nếu có triệu chứng mới.</li>
+</ul>
+<div class="tip warn"><b>Cảnh báo:</b> khách nói "cận 2 độ" có thể hiểu sai. Luôn đọc trực tiếp đơn, không dựa vào lời kể. Đơn mới nhất không phải lúc nào cũng là đơn khách mang đến.</div>
+`,
+ quiz:[
+  {q:"Đơn ghi OD −3.00 / −1.00 × 90. Mắt phải của khách thế nào?", o:["Chỉ cận, không loạn","Cận 3.00 kèm loạn 1.00 với trục 90 độ","Viễn kèm loạn 1.00"], a:1, why:"Có cột CYL −1.00 và AXIS 90, nên có loạn. Dấu trừ ở SPH là cận."},
+  {q:"Khách 40 tuổi, cận 2 độ, nói đọc sách mờ hơn trước. Nhận định hợp lý nhất?", o:["Chỉ cần tăng độ cận","Có thể đang bắt đầu lão thị, cần kiểm tra ADD","Chắc chắn là loạn thị"], a:1, why:"Mất khả năng nhìn gần thường bắt đầu quanh tuổi 40. Người cận vẫn có thể cần ADD."},
+  {q:"Đơn có SPH −2.00 và CYL −1.50. Độ cầu tương đương (SE) gần nhất là?", o:["−2.00","−2.75","−3.50"], a:1, why:"SE = SPH + CYL ÷ 2 = −2.00 + (−0.75) = −2.75."},
+  {q:"Đơn chỉ có ADD +2.00 và SPH 0. Khách cần gì?", o:["Đa tròng cận nặng","Vùng nhìn gần, có thể dùng đa tròng hoặc kính đọc tùy nhu cầu nhìn xa","Đơn bị lỗi, bỏ qua ADD"], a:1, why:"SPH 0 nghĩa là không cận, không viễn. ADD cho biết khách cần thêm độ để nhìn gần."},
+  {q:"Khách mang đơn khám 3 năm trước, muốn đặt đa tròng hôm nay. Nên làm gì?", o:["Đặt luôn, đơn vẫn đúng","Khuyên khám lại, vì mắt có thể đã thay đổi","Đổi sang đơn của người khác có độ gần giống"], a:1, why:"Đơn cũ có thể không còn đúng. Đa tròng rất nhạy với sai số, nên cần số đo mới."},
+  {q:"PD là gì và vì sao quan trọng với tròng đa tròng?", o:["Độ cận tổng hợp","Khoảng cách giữa hai đồng tử; sai PD làm tròng nhìn lệch tâm","Chiều cao của gọng"], a:1, why:"PD sai thì điểm nhìn không trùng với tâm tròng, gây mờ hoặc chóng mặt."}
+ ],
+ checks:[
+  "Đọc được đơn kính và chỉ ra SPH, CYL, AXIS, ADD, PD từ một đơn bất kỳ",
+  "Giải thích cận, viễn, loạn, lão bằng lời đơn giản để khách hiểu",
+  "Tính được độ cầu tương đương SE = SPH + CYL ÷ 2",
+  "Biết khi nào phải khuyên khách khám lại trước khi đặt kính"
+ ]
+},
+{
+ id:"m2", short:"2. Chất liệu & chiết suất", title:"Chất liệu, chiết suất và độ dày",
+ intro:"Chọn chất liệu là cân bằng giữa độ dày, độ nhẹ, độ bền và viền màu. Đây là phần khách hay hỏi nhất khi độ nặng.",
+ lessons:`
+<h3>Chiết suất quyết định độ dày</h3>
+<p>Chiết suất (index) cho biết vật liệu bẻ ánh sáng mạnh đến đâu. Cùng một độ, chiết suất càng cao thì tròng càng mỏng và nhẹ hơn. Độ dày còn phụ thuộc vào kích thước tròng: gọng càng lớn thì tròng càng dày ở rìa.</p>
+<div class="wrap"><table>
+<tr><th>Chiết suất</th><th>Abbe (khoảng)</th><th>Đặc điểm</th><th>Thường dùng khi</th></tr>
+<tr><td>1.50</td><td>58</td><td>Phổ biến, giá hợp lý, dày khi độ nặng</td><td>Độ nhẹ</td></tr>
+<tr><td>1.56 hoặc 1.60</td><td>42 đến 38</td><td>Mỏng hơn 1.50 chút, nhẹ hơn</td><td>Độ nhẹ đến vừa</td></tr>
+<tr><td>1.67</td><td>32</td><td>Mỏng rõ, có viền màu nhiều hơn 1.60</td><td>Độ vừa đến nặng</td></tr>
+<tr><td>1.74</td><td>33</td><td>Rất mỏng, giá cao, viền màu rõ khi nhìn lệch</td><td>Độ rất nặng</td></tr>
+<tr><td>Polycarbonate (PC, 1.59)</td><td>30</td><td>Chịu va đập tốt, có chống UV sẵn</td><td>Trẻ em, thể thao</td></tr>
+<tr><td>Trivex (1.53)</td><td>45</td><td>Nhẹ, bền, hình ảnh tốt</td><td>Khách cần nhẹ và bền</td></tr>
+</table></div>
+<p class="muted">Giá trị Abbe là số gần đúng để hiểu xu hướng. Số cụ thể phụ thuộc nhà sản xuất.</p>
+<h3>Hệ số Abbe và viền màu</h3>
+<p>Abbe đo mức độ tròng tách ánh sáng thành các màu. Số càng cao thì viền màu càng ít khi nhìn lệch. Chiết suất càng cao thường Abbe càng thấp, nên khách cận nặng cần biết trước đánh đổi: mỏng hơn nhưng có thể có viền màu rõ hơn ở rìa.</p>
+<h3>Tròng dày ở đâu</h3>
+<ul>
+<li><b>Cận (−):</b> tròng mỏng ở giữa và dày ở rìa. Đây là lý do gọng nhỏ và có chiết suất cao giúp tròng gọn hơn.</li>
+<li><b>Viễn (+):</b> tròng dày ở giữa và mỏng ở rìa. Với độ viễn cao, chọn gọng lớn sẽ khiến tròng dày hơn.</li>
+</ul>
+<div class='card'><svg viewBox='0 0 520 250' role='img' aria-label='Minh họa độ dày tương đối theo chiết suất' style='width:100%;height:auto'><g style='font-size:14px;fill:var(--ink)'><text x='10' y='48'>1.50</text><rect x='70' y='30' width='300' height='26' rx='4' style='fill:var(--accent-2)'/><text x='380' y='48'>Dày nhất</text><text x='10' y='92'>1.56</text><rect x='70' y='74' width='276' height='26' rx='4' style='fill:var(--accent)'/><text x='10' y='136'>1.60</text><rect x='70' y='118' width='258' height='26' rx='4' style='fill:var(--accent)'/><text x='10' y='180'>1.67</text><rect x='70' y='162' width='228' height='26' rx='4' style='fill:var(--accent)'/><text x='10' y='224'>1.74</text><rect x='70' y='206' width='198' height='26' rx='4' style='fill:var(--accent)'/><text x='280' y='224'>Mỏng nhất</text></g></svg><p class='muted' style='margin:8px 0 0'>Minh họa cho cùng một độ cận: chiết suất càng cao thì tròng càng mỏng. Hình chỉ để so sánh xu hướng, không đúng tỷ lệ. Đánh đổi thường là giá cao hơn và viền màu rõ hơn khi nhìn lệch. Polycarbonate và Trivex được chọn khi cần bền.</p></div>
+<h3>Chọn theo nhu cầu, không chọn theo quảng cáo</h3>
+<ol>
+<li>Xem độ lớn nhất trên đơn (cả cầu và loạn).</li>
+<li>Xem gọng khách chọn: gọng lớn thì cần chiết suất cao hơn để tròng gọn.</li>
+<li>Xem nhu cầu: trẻ em và thể thao ưu tiên PC hoặc Trivex.</li>
+<li>Xem ngân sách và nói rõ đánh đổi trước khi khách chọn.</li>
+</ol>
+<div class="tip"><b>Ví dụ đánh đổi:</b> cận −6 chọn 1.67 thay vì 1.74 có thể đủ mỏng và ít viền màu hơn, nhưng vẫn dày hơn một chút. Chọn 1.74 cho khách nhạy cảm với viền màu có thể làm họ không hài lòng. Nên để khách xem và quyết định.</div>
+`,
+ quiz:[
+  {q:"Cùng độ −8.00, so 1.50 với 1.74 thì tròng nào mỏng hơn và vì sao?", o:["1.50, vì chiết suất thấp dễ gia công hơn","1.74, vì chiết suất cao bẻ ánh sáng mạnh hơn nên tròng mỏng hơn","Hai tròng giống hệt nhau"], a:1, why:"Chiết suất cao cho phép dùng vật liệu mỏng hơn với cùng độ."},
+  {q:"Hệ số Abbe cao có ý nghĩa gì?", o:["Ít viền màu khi nhìn lệch","Nhiều viền màu khi nhìn lệch","Tròng mỏng hơn"], a:0, why:"Abbe cao nghĩa là tách màu ít hơn, nên ít viền màu hơn."},
+  {q:"Khách cận −6, gọng lớn, muốn tròng gọn. Chọn hướng nào hợp lý?", o:["Chiết suất thấp 1.50 để rẻ","Chiết suất cao hơn, cân nhắc chọn gọng nhỏ vừa mặt","Đơn tròng xa không quan tâm gọng"], a:1, why:"Gọng lớn làm tròng dày ở rìa. Chiết suất cao và gọng vừa mặt giúp tròng gọn hơn."},
+  {q:"Tròng cận nặng dày nhất ở đâu?", o:["Vùng giữa tâm","Rìa tròng","Đều nhau"], a:1, why:"Tròng cận mỏng ở giữa, dày ở rìa, nên rìa là chỗ dày nhất."},
+  {q:"Trẻ em hay nghịch và chơi thể thao cần chất liệu nào ưu tiên?", o:["CR-39 1.50 vì rẻ nhất","Polycarbonate hoặc Trivex vì chịu va đập tốt","Chiết suất 1.74 vì mỏng nhất"], a:1, why:"Độ bền va đập quan trọng hơn độ mỏng với đối tượng này."},
+  {q:"Khách hỏi tròng 1.74 có nhược điểm gì? Câu trả lời trung thực nhất là?", o:["Không có nhược điểm","Giá cao hơn và có thể có viền màu rõ hơn khi nhìn lệch","Dễ vỡ hơn mọi loại"], a:1, why:"Đánh đổi là giá và viền màu. Nói rõ giúp khách tin tưởng và chọn đúng."}
+ ],
+ checks:[
+  "Giải thích vì sao chiết suất cao làm tròng mỏng hơn",
+  "Giải thích hệ số Abbe và viền màu bằng lời của khách hiểu",
+  "Chọn được chất liệu cho trẻ em, thể thao, và cận nặng",
+  "Nói rõ đánh đổi của 1.74 và 1.67 mà không ép khách"
+ ]
+},
+{
+ id:"m3", short:"3. Các loại tròng & đo", title:"Các loại tròng và cách đo",
+ intro:"Loại tròng quyết định khách nhìn thế nào trong cuộc sống. Đo sai còn tệ hơn chọn sai loại.",
+ lessons:`
+<h3>Bốn nhóm tròng chính</h3>
+<div class="grid">
+<div class="card"><b>Đơn tròng</b><p class="muted">Một độ duy nhất cho một khoảng cách. Phù hợp người trẻ cận hoặc viễn, hoặc kính đọc riêng.</p></div>
+<div class="card"><b>Hai tròng (bifocal)</b><p class="muted">Có vạch ngang: trên nhìn xa, dưới nhìn gần. Ít được chọn hơn vì vạch gây khó chịu về thẩm mỹ và thị giác.</p></div>
+<div class="card"><b>Đa tròng (progressive)</b><p class="muted">Không vạch, độ tăng dần từ xa đến gần qua vùng trung gian. Thẩm mỹ tốt nhất nhưng cần làm quen.</p></div>
+<div class="card"><b>Tròng văn phòng (office)</b><p class="muted">Tối ưu cho khoảng cách 50 đến 100 cm, màn hình máy tính. Vùng nhìn xa hẹp hơn đa tròng. Không dùng để lái xe.</p></div>
+</div>
+<div class='card'><svg viewBox='0 0 520 300' role='img' aria-label='Minh họa các vùng nhìn của đa tròng' style='width:100%;height:auto'><defs><linearGradient id='pgrad' x1='0' y1='0' x2='0' y2='1'><stop offset='0' style='stop-color:var(--accent);stop-opacity:0.08'/><stop offset='1' style='stop-color:var(--accent);stop-opacity:0.55'/></linearGradient></defs><rect x='170' y='16' width='180' height='268' rx='70' style='fill:url(#pgrad);stroke:var(--ink)'/><g style='font-size:14px;fill:var(--ink)'><text x='260' y='60' text-anchor='middle'>Vùng xa (trên)</text><text x='260' y='150' text-anchor='middle'>Vùng trung gian</text><text x='260' y='262' text-anchor='middle'>Vùng gần (dưới)</text><line x1='170' y1='150' x2='120' y2='150' style='stroke:var(--ink)'/><text x='10' y='146'>Vùng méo</text><text x='10' y='164'>hai bên</text><line x1='350' y1='150' x2='400' y2='150' style='stroke:var(--ink)'/><text x='405' y='146'>Vùng méo</text><text x='405' y='164'>hai bên</text></g></svg><p class='muted' style='margin:8px 0 0'>Minh họa: đa tròng không có vạch. Độ tăng dần từ xa đến gần. Hai bên là vùng méo, nên khách nên quay đầu thay vì đảo mắt.</p></div>
+<h3>Đa tròng có ba vùng và hai vùng méo</h3>
+<ul>
+<li><b>Vùng xa (trên):</b> dùng để lái xe và nhìn xa.</li>
+<li><b>Vùng trung gian (giữa):</b> rất quan trọng với người làm máy tính, rộng hay hẹp tùy thiết kế.</li>
+<li><b>Vùng gần (dưới):</b> dùng để đọc và điện thoại.</li>
+<li><b>Hai bên tròng:</b> có vùng méo, là đặc tính của mọi đa tròng. Thiết kế khác nhau sẽ có vùng méo khác nhau.</li>
+</ul>
+<p>Khách thường cần <b>1 đến 2 tuần</b> để quen. Trong thời gian này, dặn khách quay đầu thay vì đảo mắt sang hai bên, và đi cầu thang cẩn thận.</p>
+<h3>Ba thông số đo phải chuẩn</h3>
+<div class="wrap"><table>
+<tr><th>Thông số</th><th>Đo thế nào</th><th>Sai thì sao</th></tr>
+<tr><td>PD (khoảng cách đồng tử)</td><td>Khoảng cách giữa hai đồng tử, mm</td><td>Nhìn lệch tâm, mờ, đau đầu</td></tr>
+<tr><td>Chiều cao đo</td><td>Từ đáy gọng đến đồng tử, mm</td><td>Vùng gần nằm sai chỗ, khó đọc</td></tr>
+<tr><td>Góc nghiêng gọng (pantoscopic tilt)</td><td>Độ nghiêng của gọng so với mặt</td><td>Tròng không đúng góc nhìn khi đọc</td></tr>
+</table></div>
+<p>Các hãng như Zeiss và Rodenstock đều nhấn mạnh đo đúng vị trí đeo kính của từng người. Đây là lý do đa tròng cần đo kỹ hơn đơn tròng.</p>
+<h3>Chọn gọng cho đa tròng</h3>
+<p>Gọng phải đủ chiều cao để chứa vùng gần. Gọng quá thấp làm vùng gần bị cắt, khách phải ngửa đầu rất khó chịu. Kiểm tra theo hướng dẫn của xưởng về chiều cao tối thiểu trước khi bán.</p>
+<div class="tip warn"><b>Lưu ý khi tư vấn tròng văn phòng:</b> theo catalogue Rodenstock, đa tròng văn phòng không phù hợp để lái xe. Nếu khách vừa làm máy tính vừa lái xe, cần thêm đơn tròng xa hoặc đa tròng thường.</div>
+<h3>Kiểm soát cận thị cho trẻ</h3>
+<p>Một số tròng được thiết kế để làm chậm tiến triển cận thị ở trẻ em, ví dụ Essilor Stellest, Rodenstock MyCon 2 và Zeiss KSCT (MyoActive). Đây là giải pháp làm chậm tiến triển theo nghiên cứu của hãng, không chữa khỏi cận. Trẻ cần khám và tái khám định kỳ với bác sĩ mắt.</p>
+`,
+ quiz:[
+  {q:"Khách mới đeo đa tròng bị chóng mặt khi đi cầu thang. Nguyên nhân khả năng cao nhất?", o:["Kính quá nhẹ","Chưa quen vùng méo hai bên, hoặc đo PD và chiều cao đo chưa chuẩn","Đơn bị viết sai dấu"], a:1, why:"Chóng mặt thường do quen chưa kịp hoặc đo lệch. Cần kiểm tra lại thông số trước khi kết luận."},
+  {q:"Chiều cao đo được tính từ đâu đến đâu?", o:["Từ đất đến đỉnh đầu","Từ đáy gọng đến tâm đồng tử, tính bằng mm","Từ tròng đến gọng"], a:1, why:"Chiều cao đo cho biết vùng gần nằm ở đâu trên tròng so với mắt."},
+  {q:"Tròng văn phòng được tối ưu cho khoảng cách nào?", o:["Dưới 20 cm","Khoảng 50 đến 100 cm","Trên 5 m"], a:1, why:"Đó là khoảng cách màn hình máy tính, nên vùng trung gian được mở rộng."},
+  {q:"Vì sao phải đo góc nghiêng gọng?", o:["Để gọng đẹp hơn","Để tròng nhìn đúng vị trí mắt khi đeo kính trên mặt khách","Không cần đo"], a:1, why:"Góc nghiêng ảnh hưởng đến tròng nhìn gần và xa, đặc biệt với đa tròng."},
+  {q:"Tròng kiểm soát cận thị như Stellest hoặc MyCon 2 dành cho ai?", o:["Người lớn trên 60 tuổi","Trẻ em đang tiến triển cận, theo tư vấn bác sĩ mắt","Ai muốn kính mỏng hơn"], a:1, why:"Mục đích là làm chậm tiến triển ở trẻ em, cần khám và theo dõi."},
+  {q:"Điểm khác chính giữa hai tròng và đa tròng là?", o:["Hai tròng có vạch ngang, đa tròng không có vạch","Hai tròng có màu, đa tròng không màu","Hai tròng chỉ để đọc sách"], a:0, why:"Hai tròng có vạch rõ ràng. Đa tròng chuyển độ dần, không vạch."}
+ ],
+ checks:[
+  "Mô tả được 4 loại tròng bằng lời khách hiểu",
+  "Nêu được PD, chiều cao đo và góc nghiêng gọng, và hậu quả khi đo sai",
+  "Giải thích vì sao đa tròng cần làm quen và dặn khách cách quay đầu",
+  "Biết lưu ý tròng văn phòng và tròng kiểm soát cận thị cho trẻ"
+ ]
+},
+{
+ id:"m4", short:"4. Lớp phủ & tròng đặc biệt", title:"Lớp phủ và tròng đặc biệt",
+ intro:"Lớp phủ nên chọn theo công việc và thói quen của khách. Phần này dễ hứa quá nên cần nói chính xác giới hạn của từng loại.",
+ lessons:`
+<h3>Các lớp phủ thường gặp</h3>
+<div class="wrap"><table>
+<tr><th>Lớp phủ</th><th>Tác dụng</th><th>Giới hạn cần nói</th></tr>
+<tr><td>Chống phản xạ (AR)</td><td>Giảm lóa đèn đêm và màn hình, mắt nhìn đẹp hơn</td><td>Dễ bám bẩn, cần lau đúng cách. Mỗi hãng có màu phản xạ khác nhau</td></tr>
+<tr><td>Chống trầy (hard coat)</td><td>Giảm xước khi dùng hằng ngày</td><td>Không chống xước tuyệt đối</td></tr>
+<tr><td>Chống bám bẩn, chống nước</td><td>Dễ lau, ít vết dầu, nước trượt tốt</td><td>Không thay được chống trầy</td></tr>
+<tr><td>Chống UV</td><td>Chặn tia UV từ hai phía của tròng</td><td>Nên hỏi UV400 để chắc chắn</td></tr>
+<tr><td>Lọc ánh sáng xanh</td><td>Giảm một phần ánh sáng xanh có hại</td><td>Bằng chứng về lợi ích còn hạn chế. Không hứa chữa mỏi mắt</td></tr>
+<tr><td>Kháng khuẩn (bạc, Ag+)</td><td>Hãng nêu giảm vi khuẩn và virus trên bề mặt</td><td>Là lời quảng cáo của hãng, không thay vệ sinh</td></tr>
+</table></div>
+<div class='card'><svg viewBox='0 0 520 250' role='img' aria-label='Minh họa các lớp phủ trên tròng' style='width:100%;height:auto'><rect x='40' y='190' width='240' height='50' rx='6' style='fill:var(--card);stroke:var(--ink)'/><rect x='40' y='172' width='240' height='18' rx='3' style='fill:var(--accent-2);opacity:.55'/><rect x='40' y='150' width='240' height='22' rx='3' style='fill:var(--accent);opacity:.45'/><rect x='40' y='132' width='240' height='18' rx='3' style='fill:var(--ok);opacity:.45'/><g style='font-size:14px;fill:var(--ink)'><text x='150' y='219' text-anchor='middle'>Tròng nền (chất liệu)</text><line x1='280' y1='181' x2='296' y2='181' style='stroke:var(--ink)'/><text x='300' y='186'>Chống trầy (hard coat)</text><line x1='280' y1='161' x2='296' y2='161' style='stroke:var(--ink)'/><text x='300' y='166'>Chống phản quang (AR)</text><line x1='280' y1='141' x2='296' y2='141' style='stroke:var(--ink)'/><text x='300' y='146'>Lớp ngoài: chống bám bẩn</text></g><text x='40' y='240' style='font-size:12px;fill:var(--muted)'>Minh họa, không đúng tỷ lệ độ dày từng lớp.</text></svg><p class='muted' style='margin:8px 0 0'>Tròng nền quyết định độ bền khi va đập. Lớp chống trầy giảm xước hằng ngày. Lớp AR giảm lóa, còn lớp ngoài giúp dễ lau. Mỗi lớp có giới hạn riêng.</p></div>
+<h3>Ba loại "tối màu" dễ nhầm</h3>
+<div class="grid">
+<div class="card"><b>Đổi màu (photochromic)</b><p class="muted">Tự tối khi gặp tia UV, sáng lại trong nhà. Tốc độ phụ thuộc nhiệt độ. Trong ô tô ít tối vì kính chắn gió chặn phần lớn tia UV.</p></div>
+<div class="card"><b>Phân cực (polarized)</b><p class="muted">Lọc ánh sáng phản xạ từ mặt nước và mặt đường để giảm chói. Không phải là chống UV, dù nhiều tròng phân cực cũng có chống UV.</p></div>
+<div class="card"><b>Râm màu cố định</b><p class="muted">Tối cố định, không đổi màu. Phù hợp khi chỉ đi ngoài trời, không cần nhìn rõ trong nhà.</p></div>
+</div>
+<h3>Chọn theo ba nhu cầu thật</h3>
+<ul>
+<li><b>Lái xe ban đêm:</b> AR là ưu tiên. Không gợi ý đổi màu hoặc râm vì sẽ làm tối hơn lúc cần sáng.</li>
+<li><b>Làm máy tính nhiều:</b> AR và cân nhắc lọc ánh sáng xanh. Nói rõ lợi ích còn hạn chế.</li>
+<li><b>Đi biển, câu cá, nắng nhiều:</b> phân cực hoặc râm, tùy khách có cần nhìn rõ trong nhà không.</li>
+</ul>
+<div class="tip warn"><b>Điều không được hứa:</b> lọc ánh sáng xanh không chữa mỏi mắt. Chống trầy không làm kính không bao giờ xước. Lời quảng cáo của hãng như "gấp 2 lần" hoặc "tiêu diệt 99,9%" phải nói là theo hãng, không phải cam kết của cửa hàng.</div>
+`,
+ quiz:[
+  {q:"Khách lái xe ban đêm bị lóa đèn xe đối diện. Lớp phủ nào giải quyết trực tiếp nhất?", o:["Đổi màu","AR chống phản xạ","Râm màu cố định"], a:1, why:"AR giảm phản xạ trên mặt tròng, nên giảm lóa đèn đêm. Đổi màu và râm làm tối thêm."},
+  {q:"Vì sao tròng đổi màu trong ô tô ít tối?", o:["Xe bị bẩn","Kính chắn gió chặn phần lớn tia UV mà tròng cần để tối lại","Tròng không nhạy"], a:1, why:"Photochromic hoạt động theo tia UV. Kính chắn gió chặn phần lớn UV nên tròng ít tối."},
+  {q:"Tròng phân cực giảm loại chói nào?", o:["Tia UV","Chói phản xạ từ mặt nước và mặt đường","Ánh sáng xanh"], a:1, why:"Phân cực lọc ánh sáng phản xạ theo một hướng, nên giảm chói từ mặt phẳng ngang."},
+  {q:"Chống trầy (hard coat) có làm kính không bao giờ xước không?", o:["Có","Không, chỉ giảm xước khi dùng hằng ngày"], a:1, why:"Lớp chống trầy giảm xước, không chống xước tuyệt đối."},
+  {q:"Khách hỏi chống ánh sáng xanh có chữa mỏi mắt không. Câu trả lời trung thực nhất?", o:["Có, chữa hoàn toàn","Lợi ích còn hạn chế, mỏi mắt có nhiều nguyên nhân, không hứa chữa","Không, lọc ánh sáng xanh vô dụng"], a:1, why:"Phải nói đúng bằng chứng hiện có. Hứa quá làm mất niềm tin."},
+  {q:"Khi khách cần lọc UV, nên hỏi thêm gì để chắc chắn?", o:["Màu tròng","Chỉ số UV400 hoặc tiêu chuẩn chống UV của sản phẩm","Thương hiệu gọng"], a:1, why:"UV400 nghĩa là chặn tia UV đến khoảng 400 nm, cần xác nhận với sản phẩm cụ thể."}
+ ],
+ checks:[
+  "Giải thích AR, chống trầy, chống UV, lọc ánh sáng xanh bằng lời khách hiểu",
+  "Nói được khác nhau giữa đổi màu, phân cực và râm",
+  "Chọn lớp phủ đúng cho 3 nhu cầu: lái xe đêm, máy tính, đi biển",
+  "Nói được giới hạn của từng lớp phủ mà không hứa quá"
+ ]
+},
+{
+ id:"m5", short:"5. Các hãng kính", title:"Các hãng kính và nhu cầu",
+ intro:"Mỗi hãng có thế mạnh riêng. Nắm được một dòng tiêu biểu cho từng nhu cầu để gợi ý đúng, và biết chỗ cần đối chiếu tài liệu mới nhất.",
+ lessons:`
+<div class="tip warn"><b>Lưu ý:</b> thông tin Essilor, Zeiss, Rodenstock và Megane lấy từ tài liệu hãng trong thư mục, chủ yếu là tài liệu 2026. Đây là lời quảng cáo của hãng. Trước khi cam kết với khách về tên dòng, tính năng hay giá, hãy đối chiếu với đại lý. Nikon chưa có tài liệu trong thư mục nên chưa được xác minh.</div>
+<div class="grid">
+<div class="card"><h3 style="margin-top:0">Essilor</h3><span class="tag">Pháp</span><p class="muted">Thuộc tập đoàn EssilorLuxottica. Theo bảng báo giá lẻ khuyến nghị tháng 10/2026, hãng có đầy đủ các nhóm sản phẩm.</p><ul><li><b>Đa tròng:</b> Varilux (XR, Physio, Immersia, Liberty 3.0, Comfort Max)</li><li><b>Kiểm soát cận thị cho trẻ:</b> Stellest (hãng nêu giảm tiến triển cận 71% sau 2 năm so với đơn tròng), Myopilux Max và Plus</li><li><b>Đơn tròng kỹ thuật số:</b> Eyezen Start, Eyezen Boost</li><li><b>Lớp phủ:</b> Crizal Sapphire HR, Crizal Natural Look, Crizal Rock, Crizal Sun XProtect, Max AZ</li><li><b>Đổi màu:</b> Transitions GEN S, Transitions Color Touch, Transitions Classic</li></ul><p><b>Phù hợp:</b> khách cần nhiều lựa chọn, từ đa tròng đến tròng cho trẻ cận và tròng đổi màu.</p></div>
+<div class="card"><h3 style="margin-top:0">Zeiss</h3><span class="tag">Đức</span><p class="muted">Tài liệu Zeiss 2026 nhấn mạnh thiết kế theo lối sống kỹ thuật số và chăm sóc mắt lâu dài.</p><ul><li><b>Đa tròng, đơn tròng, digital:</b> SmartLife, dùng công nghệ SmartView 2.0 tính theo tâm xoay mắt. Có SmartLife Individual 3 và SmartLife PRO khi có dữ liệu từ máy đo Zeiss.</li><li><b>Kiểm soát cận thị:</b> KSCT ZEISS (MyoActive). Tài liệu Zeiss dẫn số liệu: khoảng 37,6% học sinh Việt Nam bị tật khúc xạ, trong đó cận thị khoảng 29%.</li><li><b>Lớp phủ:</b> DuraVision AntiVirus Platinum UV (hãng nêu tiêu diệt 99,9% vi khuẩn và virus bề mặt theo ISO), BlueGuard (ánh sáng xanh và UV), UVProtect (chống UV đến 400 nm).</li><li><b>Tròng có sẵn:</b> ClearView, freeform mỏng và phẳng.</li></ul><p><b>Phù hợp:</b> khách dùng nhiều thiết bị số, phụ huynh có con cận, hoặc khách cần lớp phủ kháng khuẩn.</p></div>
+<div class="card"><h3 style="margin-top:0">Rodenstock</h3><span class="tag">Đức</span><p class="muted">Tại Việt Nam do RDS Precision Optics phân phối. Bảng giá khuyến nghị áp dụng từ tháng 9/2026. Tài liệu hãng nêu Lab Vina Vista được Rodenstock chứng nhận.</p><ul><li><b>Đa tròng cá nhân hóa B.I.G. NORM:</b> Impression, Multigressiv, Progressiv. Tính theo mô hình mắt sinh trắc học đo bằng máy DNEye.</li><li><b>Đơn tròng Mono và Mono+:</b> B.I.G. NORM. Bản Mono+ có hỗ trợ nhìn gần kỹ thuật số 0,5 đến 1,1 D.</li><li><b>Đa tròng văn phòng Ergo:</b> Book, PC, Room. Không dùng để lái xe.</li><li><b>Kiểm soát cận thị:</b> MyCon 2.</li><li><b>Lớp phủ:</b> Solitaire LayR Balance, Solitaire Protect Plus 2, Solitaire Lite.</li><li><b>Đổi màu:</b> Colormatic X và Dark, có màu Chestnut Brown, Smoky Grey, Steel Blue, Pilot Green. Có ở 1.50, 1.60 và 1.67.</li></ul><p><b>Phù hợp:</b> khách cần tròng cá nhân hóa theo mắt, làm máy tính nhiều, phụ huynh có con cận, hoặc hay đi nắng.</p></div>
+<div class="card"><h3 style="margin-top:0">Megane</h3><span class="tag">Nhật Bản (dòng UV3G)</span><p class="muted">Theo bảng giá hiệu lực 05-2026. Các ý dưới đây là lời quảng cáo của hãng.</p><ul><li><b>Megane UV3G Hyper Protection (1.74 Double AS):</b> mỏng hơn 45%, thiết kế Double Aspheric. Chống ánh sáng xanh, UV và HEV.</li><li><b>Ultra Protection Anti-Virus AG+ (1.60 và 1.67 AS Ultra):</b> lớp phủ ion bạc Ag+ chống virus, hãng quảng cáo chống trầy gấp 2 lần tròng thường.</li></ul><p><b>Giá (vnd/cặp):</b> 1.60 AS Ultra 1.290.000 · 1.67 AS Ultra 1.600.000 · 1.74 Double AS UV3G 3.800.000.</p><p class="muted">Dải độ theo bảng giá, 1.74 UV3G: cầu −2.00 đến −15.00 tùy nhóm, có giới hạn loạn. Bảng ghi dùng cho gọng khung, cước hoặc khoan.</p><p><b>Phù hợp:</b> khách cận nặng cần tròng mỏng, hoặc khách quan tâm bảo vệ UV, ánh sáng xanh và kháng khuẩn.</p></div>
+<div class="card"><h3 style="margin-top:0">Nikon</h3><span class="tag">Nhật Bản</span><p class="muted">Chưa có tài liệu Nikon mới trong thư mục, thông tin này chưa được kiểm chứng.</p><p class="muted">Dòng cho người làm việc với màn hình (SeeWell) và đa tròng (Lumina). Cần đối chiếu tài liệu hiện hành trước khi dùng.</p></div>
+</div>
+<h3>Tròng sẵn hay tròng đánh theo đơn?</h3>
+<div class='card'><svg viewBox='0 0 520 190' role='img' aria-label='So sánh tròng sẵn và tròng đánh' style='width:100%;height:auto'><g style='font-size:14px;fill:var(--ink)'><rect x='10' y='65' width='130' height='60' rx='8' style='fill:var(--card);stroke:var(--ink)'/><text x='75' y='91' text-anchor='middle'>Đơn kính</text><text x='75' y='111' text-anchor='middle'>khách mang đến</text><polygon points='142,95 170,95 170,89 182,95 170,101 170,95' style='fill:var(--ink)'/><rect x='190' y='15' width='150' height='70' rx='8' style='fill:var(--card);stroke:var(--accent)'/><text x='265' y='40' text-anchor='middle'>Tròng sẵn (đúc sẵn)</text><text x='265' y='62' text-anchor='middle' style='font-size:12px'>Dải độ có giới hạn</text><text x='265' y='78' text-anchor='middle' style='font-size:12px'>Ít tùy chỉnh</text><rect x='190' y='105' width='150' height='70' rx='8' style='fill:var(--card);stroke:var(--accent-2)'/><text x='265' y='130' text-anchor='middle'>Tròng đánh (lab)</text><text x='265' y='152' text-anchor='middle' style='font-size:12px'>Gia công theo đơn riêng</text><text x='265' y='168' text-anchor='middle' style='font-size:12px'>Lâu hơn, giá cao hơn</text><line x1='340' y1='50' x2='370' y2='50' style='stroke:var(--ink)'/><line x1='340' y1='140' x2='370' y2='140' style='stroke:var(--ink)'/><rect x='370' y='15' width='140' height='70' rx='8' style='fill:var(--card);stroke:var(--line)'/><text x='440' y='42' text-anchor='middle' style='font-size:12px'>Chọn khi: đơn thường</text><text x='440' y='62' text-anchor='middle' style='font-size:12px'>cần nhanh, ngân sách</text><rect x='370' y='105' width='140' height='70' rx='8' style='fill:var(--card);stroke:var(--line)'/><text x='440' y='132' text-anchor='middle' style='font-size:12px'>Chọn khi: cận nặng</text><text x='440' y='152' text-anchor='middle' style='font-size:12px'>hoặc đa tròng</text></g></svg><p class='muted' style='margin:8px 0 0'>Tên gọi giữa các hãng có thể khác nhau, nhưng nguyên tắc thì giống nhau.</p></div>
+<h3>Chi tiết từng hãng: dòng sản phẩm, chiết suất, công nghệ, và khách có nỗi đau gì</h3>
+<p class='muted'>Chiết suất và dải độ lấy từ tài liệu và báo giá của từng hãng (tài liệu 2026). Mọi tuyên bố về hiệu quả là lời của hãng, sẽ ghi rõ là theo hãng. Trước khi cam kết với khách, đối chiếu lại với đại lý.</p>
+<h3>Essilor (Pháp)</h3>
+<p><b>Thế mạnh:</b> đầy đủ nhóm sản phẩm, từ đa tròng cao cấp đến tròng cho trẻ cận và tròng đổi màu. Nhiều dòng có lớp phủ gia công tại lab Việt Nam.</p>
+<div class='wrap'><table><tr><th>Dòng</th><th>Loại tròng</th><th>Chiết suất / dải độ</th><th>Công nghệ và lớp phủ</th><th>Khách có nỗi đau hoặc nhu cầu gì</th></tr><tr><td>Varilux XR Design, XR Track, XR Pro</td><td>Đa tròng cao cấp</td><td>1.5 trong báo giá, xem thêm bảng giá</td><td>Crizal Natural Look. XR Design: cự ly gần 14 mm, ADD +0.75 đến +3.50 (cự ly 18 mm đến +4.00). XR Track: vùng nhìn gần cá nhân hoá theo thông số NVB</td><td>Khách lần đầu đeo đa tròng, cần vùng nhìn rộng và chuyển nhanh giữa các khoảng cách. Track dành cho khách muốn vùng gần được chỉnh theo đo riêng của họ</td></tr><tr><td>Varilux Physio 3.0 (Physio, Short, Fit)</td><td>Đa tròng cao cấp, đặt tại Lab Việt Nam</td><td>Nhiều chiết suất, xem bảng giá</td><td>Lớp phủ Max AZ</td><td>Khách cần đa tròng cao cấp và muốn gia công trong nước</td></tr><tr><td>Varilux Physio Extensee, Extensee Track</td><td>Đa tròng cá nhân hoá toàn diện</td><td>Xem bảng giá</td><td>Crizal Natural Look. Hãng nói dùng trí tuệ nhân tạo phân tích hành vi nhìn gần và thông số Eyecode R. Theo hãng, 9 trên 10 người có hành vi nhìn gần riêng</td><td>Khách đọc, dùng điện thoại và máy tính nhiều, từng than đa tròng không khớp thói quen của mình</td></tr><tr><td>Varilux Liberty 3.0, Comfort Max</td><td>Đa tròng cao cấp</td><td>Xem bảng giá</td><td>Max AZ (lab Việt Nam) hoặc Crizal Natural Look</td><td>Khách cần đa tròng dễ đeo hằng ngày, đeo lâu không khó chịu (theo tên dòng, cần đối chiếu với hãng)</td></tr><tr><td>Varilux Immersia Mid và Room</td><td>Đa tròng văn phòng</td><td>Xem bảng giá</td><td>Max AZ. Cự ly 12 mm. Mid nhìn gần tối đa 1.5 m, Room tối đa 3 m</td><td>Người ngồi trước màn hình, hay đổi thiết bị, giữ tư thế tự nhiên khi làm việc. Không dùng để lái xe</td></tr><tr><td>Eyezen Start, Plus, Pro, Max, Expert (Boost theo độ tuổi)</td><td>Đơn tròng kỹ thuật số</td><td>1.5, 1.56, 1.59, 1.6, 1.67, 1.74 tuỳ dòng</td><td>Boost lọc ánh sáng xanh-tím 400 đến 455 nm (theo ISO TR 20772:2018). Mỗi phiên bản ứng với một nhóm tuổi, từ thanh niên đến bắt đầu lão thị</td><td>Người 30 đến 50 tuổi bắt đầu đọc chữ nhỏ mờ, mỏi mắt khi nhìn gần lâu, làm nhiều màn hình</td></tr><tr><td>Stellest</td><td>Tròng kiểm soát tiến triển cận thị cho trẻ</td><td>Dải độ rộng, từ viễn nhẹ đến cận 12 (theo báo giá)</td><td>Hãng nêu giảm tiến triển trung bình 71% sau 2 năm so với đơn tròng (thử nghiệm lâm sàng tại Mỹ, trẻ 6 đến 12 tuổi)</td><td>Phụ huynh có con cận tăng nhanh. Phải có bác sĩ mắt theo dõi, không hứa chữa khỏi</td></tr><tr><td>Myopilux Max</td><td>Hai tròng kiểu Executive, kèm lăng kính base in 3 mỗi mắt</td><td>Xem bảng giá</td><td>Hãng nêu giảm tiến triển trung bình 51% so với đơn tròng</td><td>Trẻ cần kiểm soát tiến triển, bác sĩ quyết định có dùng không</td></tr><tr><td>Myopilux Plus</td><td>Đa tròng, add +1.50 hoặc +2.00</td><td>Xem bảng giá</td><td>Hãng nêu giảm tiến triển đến 38% ở trẻ có lé ẩn và điều tiết chưa tốt</td><td>Trẻ có lé ẩn hoặc điều tiết yếu, cần khám trước</td></tr><tr><td>Crizal Sapphire HR</td><td>Đơn tròng sẵn</td><td>Xem bảng giá</td><td>Lớp phủ chống phản quang thế hệ mới. Hãng gọi là sản phẩm sẵn đầu tiên tối ưu cho cuộc sống số</td><td>Khách dùng màn hình nhiều, bị lóa, cần lớp phủ chống phản quang tốt</td></tr><tr><td>Crizal Natural Look</td><td>Lớp phủ cho đơn và đa tròng</td><td>Xem bảng giá</td><td>Bốn oxide chuyên biệt, công nghệ đa góc giảm phản quang mọi góc, hạn chế bám bụi và bám nước</td><td>Khách ngại tròng có màu khi nhìn lệch, hay lóa ban đêm, hay phải lau kính</td></tr><tr><td>Crizal Rock</td><td>Lớp phủ</td><td>Xem bảng giá</td><td>Tích hợp lọc ánh sáng xanh, hạn chế trầy (ghi X3), ngăn UV</td><td>Khách hay bị trầy, dùng màn hình, muốn có lọc ánh sáng xanh cơ bản</td></tr><tr><td>Crizal Sun XProtect</td><td>Tròng mát</td><td>Xem bảng giá</td><td>Lớp phủ cho tròng mát, ngăn UV</td><td>Khách đi nắng nhiều, cần tròng mát thời trang (dòng Xperio)</td></tr><tr><td>Max AZ</td><td>Lớp phủ gia công tại Lab Việt Nam</td><td>Xem bảng giá</td><td>Áp dụng cho nhiều dòng đa tròng và đơn tròng</td><td>Khách cần lớp phủ gia công trong nước cho đa tròng hoặc đơn tròng</td></tr><tr><td>Transitions GEN S, Color Touch, Classic</td><td>Tròng đổi màu</td><td>1.5 đến 1.67 tuỳ dòng</td><td>GEN S: đổi màu đậm, nhạy sáng, nhiều màu (theo hãng). Classic: đổi màu cơ bản</td><td>Khách ra vào nắng liên tục và không muốn đeo hai cặp kính</td></tr><tr><td>Essentials Everyday Plus, Home and Work, Active Plus, Smartlens</td><td>Đa tròng giá dễ tiếp cận</td><td>1.5, 1.53 Trivex, 1.6 tuỳ dòng</td><td>Lớp phủ Max AZ. Active Plus dùng Trivex 1.53 bền và nhẹ</td><td>Khách đeo đa tròng lần đầu, ngân sách vừa. Active Plus phù hợp khách hoạt động nhiều</td></tr></table></div>
+<h3>Zeiss (Đức)</h3>
+<p><b>Thế mạnh:</b> thiết kế cá nhân hoá theo hành vi nhìn và tâm xoay mắt, cùng lớp phủ bền và nhóm kiểm soát cận thị cho trẻ.</p>
+<div class='wrap'><table><tr><th>Dòng</th><th>Loại tròng</th><th>Chiết suất / dải độ</th><th>Công nghệ và lớp phủ</th><th>Khách có nỗi đau hoặc nhu cầu gì</th></tr><tr><td>SmartLife đơn tròng</td><td>Đơn tròng, không có ADD</td><td>Theo bảng giá</td><td>SmartView 2.0: tính theo tâm xoay mắt theo cả hướng ngang và dọc (HV Core). Thin Optics: mỏng và nhẹ</td><td>Khách muốn nhìn rõ đến rìa tròng và tròng mỏng nhẹ</td></tr><tr><td>SmartLife Digital</td><td>Tròng cho màn hình, ADD 0.50 đến 1.25</td><td>Theo bảng giá</td><td>SmartView 2.0. Digital Inside: tối ưu vùng gần khi đọc trên thiết bị số</td><td>Khách bắt đầu mỏi mắt khi nhìn màn hình, chưa cần đa tròng đầy đủ</td></tr><tr><td>SmartLife đa tròng</td><td>Đa tròng, ADD 0.75 đến 4.00</td><td>Theo bảng giá</td><td>SmartView 2.0. FrameFit+: cự ly đa dạng theo tâm đáy gọng, khách tự do chọn gọng</td><td>Khách lớn tuổi muốn đa tròng và chọn gọng theo ý thích</td></tr><tr><td>SmartLife Individual 3</td><td>Đa tròng cá nhân hoá</td><td>Theo bảng giá</td><td>Công nghệ IAD: 12.5 triệu điểm dữ liệu và hơn 44.000 thiết kế mục tiêu. Adaptation Control giúp quen nhanh hơn từ kính cũ. FaceFit theo khuôn mặt. Theo thử nghiệm của hãng, 84% người đeo nói đây là kính tốt nhất để đeo cả ngày</td><td>Khách từng đeo đa tròng mà không quen, khách muốn tròng được tính riêng</td></tr><tr><td>SmartLife PRO</td><td>Cá nhân hoá cao hơn</td><td>Theo bảng giá</td><td>Cần dữ liệu từ máy ZEISS (i.Profiler Plus, VISUCORE 500, VISUREF 600 hoặc 1000)</td><td>Cửa hàng có máy đo Zeiss và khách cần đo chi tiết</td></tr><tr><td>KSCT ZEISS</td><td>Kiểm soát cận thị cho trẻ (MyoActive)</td><td>Theo bảng giá</td><td>Tài liệu Zeiss dẫn số liệu: khoảng 37.6% học sinh Việt Nam có tật khúc xạ, khoảng 29% là cận thị</td><td>Phụ huynh lo con cận tăng. Cần bác sĩ mắt xác nhận</td></tr><tr><td>ClearView (tròng sẵn freeform)</td><td>Tròng sẵn, mỏng và phẳng</td><td>Theo bảng giá</td><td>Freeform giữ chất lượng quang học từ tâm đến rìa, khác với tròng sẵn thường</td><td>Khách muốn gọng phẳng, tròng mỏng và mua tròng sẵn</td></tr><tr><td>DuraVision Plus: Gold, Platinum, Chrome, BlueProtect UV</td><td>Lớp phủ</td><td>Không áp dụng</td><td>Platinum: giảm phản quang tới 50% so với AR xanh lục chuẩn. BlueProtect: lọc tới 35% ánh sáng xanh 400 đến 455 nm. Chrome: cân bằng giá và hiệu năng. Gold: thẩm mỹ. Tất cả có CleanGuard, hạn chế vân tay tốt hơn tới 46% (theo hãng)</td><td>Khách bị lóa, hay bám vân tay, muốn tròng đẹp hoặc chọn theo ngân sách</td></tr><tr><td>DuraVision AntiVirus Platinum UV</td><td>Lớp phủ kháng khuẩn</td><td>Không áp dụng</td><td>Theo hãng, tiêu diệt 99.9% vi khuẩn và vi-rút trên bề mặt</td><td>Khách lo vi khuẩn, hay chạm kính. Vẫn cần vệ sinh bình thường</td></tr><tr><td>BlueGuard</td><td>Lọc ánh sáng xanh, chỉ cho tròng Rx trong suốt</td><td>Khả dụng cho mọi chiết suất</td><td>Theo hãng, lọc khoảng 40% ánh sáng xanh 400 đến 455 nm và giảm phản xạ ánh sáng xanh tới 50% so với lớp phủ thường. Có UVProtect chặn UV tới 400 nm</td><td>Khách làm màn hình nhiều, mỏi mắt. Lợi ích chưa phải là điều chắc chắn</td></tr><tr><td>PhotoFusion X</td><td>Tròng đổi màu</td><td>Theo bảng giá</td><td>Nhiều màu: Blue, Brown, Pioneer, Grey, Extra Grey, Black, Burgundy</td><td>Khách đi ra vào nắng và muốn đổi màu theo màu gọng</td></tr></table></div>
+<h3>Rodenstock (Đức, phân phối tại Việt Nam bởi RDS Precision Optics)</h3>
+<p><b>Thế mạnh:</b> tròng cá nhân hoá theo mắt từng người (B.I.G.), lớp phủ LayR nhiều lớp và đổi màu Colormatic. Lab Vina Vista được hãng nêu là đã được chứng nhận.</p>
+<div class='wrap'><table><tr><th>Dòng</th><th>Loại tròng</th><th>Chiết suất / dải độ</th><th>Công nghệ và lớp phủ</th><th>Khách có nỗi đau hoặc nhu cầu gì</th></tr><tr><td>B.I.G. EXACT và B.I.G. NORM</td><td>Đa tròng cá nhân hoá theo mắt</td><td>Theo đơn và chiết suất</td><td>Máy DNEye đo chiều dài mắt, lực giác mạc, độ sâu buồng dịch kính, đồng tử và các thông số khác. Không có máy thì dùng NORM, tính bằng AI. Theo hãng, mô hình mắt chuẩn chỉ khớp hoàn toàn với 2% mắt</td><td>Khách đeo đa tròng mà vẫn chóng mặt, muốn tròng khớp với mắt của chính họ</td></tr><tr><td>Impression, Multigressiv, Progressiv</td><td>Đa tròng</td><td>Theo bảng giá</td><td>Thiết kế theo nhu cầu: Allround (đa dụng), Active (hoạt động), Expert, Individual (cá nhân), Road (lái xe)</td><td>Khách cần chọn đa tròng theo đúng thói quen: làm việc, đi lại hay lái xe</td></tr><tr><td>Progressiv Life</td><td>Đa tròng tiêu chuẩn</td><td>Theo bảng giá</td><td>Bản chuẩn của hãng</td><td>Khách mới đeo đa tròng, ngân sách vừa</td></tr><tr><td>Ergo Book, Ergo PC, Ergo Room</td><td>Đa tròng văn phòng</td><td>Theo bảng giá</td><td>Book: đọc sách. PC: màn hình máy tính. Room: làm việc trong phòng</td><td>Người làm máy tính nhiều. Catalogue cảnh báo không dùng để lái xe</td></tr><tr><td>Mono và Mono+</td><td>Đơn tròng</td><td>Theo bảng giá</td><td>Mono+ có hỗ trợ nhìn gần kỹ thuật số từ 0.5 đến 1.1 D</td><td>Khách cận hoặc viễn, nhưng hay nhìn gần màn hình</td></tr><tr><td>MyCon 2</td><td>Kiểm soát cận thị cho trẻ</td><td>Add từ +1.00 đến -14.00 tuỳ chiết suất</td><td>Lựa chọn cho trẻ đang tiến triển cận</td><td>Phụ huynh có con cận tăng. Cần bác sĩ mắt</td></tr><tr><td>Solitaire LayR</td><td>Lớp phủ đa lớp, dùng cho 1.50, 1.54, 1.6, 1.67, 1.74</td><td>Mọi chiết suất</td><td>Lóa giảm 50% so với Protect Plus 2 (theo hãng), lớp cứng chống trầy cải tiến, UV400 cả hai mặt, chống tĩnh điện. X-tra Clean chống nước, dầu, bụi (93% người đeo nói dễ lau hơn, theo hãng)</td><td>Khách hay bị trầy, bám vết tay, lóa khi lái xe hoặc nhìn màn hình</td></tr><tr><td>Solitaire LayR Balance</td><td>Lớp phủ lọc ánh sáng xanh (tuỳ chọn)</td><td>Theo bảng giá</td><td>Giảm ánh sáng xanh nhân tạo, màu phản xạ xanh nhạt</td><td>Khách dùng điện thoại và màn hình nhiều, đặc biệt buổi tối</td></tr><tr><td>Solitaire LayR Road</td><td>Lớp phủ lái xe</td><td>Theo bảng giá</td><td>Giảm chói, tăng tương phản, giảm phản xạ</td><td>Khách lái xe ban đêm, bị chói đèn xe ngược chiều</td></tr><tr><td>Solitaire LayR Sun và PRO 410</td><td>Tròng râm và lớp lọc ánh sáng có hại</td><td>Theo bảng giá</td><td>Sun: chặn UV trước và sau, không làm lệch màu tròng râm. PRO 410 cho người đi nắng nhiều</td><td>Khách đi biển, câu cá, nắng nhiều</td></tr><tr><td>Colormatic X</td><td>Tròng đổi màu nhanh</td><td>1.50, 1.60, 1.67</td><td>Thuốc nhuộm kép giúp màu trung tính. Theo hãng, sáng lại nhanh hơn Colormatic 3 tới 56%. Màu: Smoky Grey, Chestnut Brown, Steel Blue, Pilot Green</td><td>Khách ra vào nhà và nắng liên tục, muốn tròng đổi màu nhanh</td></tr><tr><td>Colormatic Dark</td><td>Tròng đổi màu đậm nhất</td><td>1.50, 1.60, 1.67</td><td>Thêm thuốc nhạy ánh sáng nhìn thấy, nên tối nhẹ cả sau kính chắn gió. Theo hãng, tối tới 78% ở 35 độ C</td><td>Khách sống ở vùng nóng, cần tròng tối đủ khi đi nắng</td></tr><tr><td>Solitaire Protect Plus 2 và Solitaire Lite</td><td>Lớp phủ tiêu chuẩn</td><td>Theo bảng giá</td><td>Lite là lựa chọn đầu vào của hãng</td><td>Khách ngân sách hạn chế, cần lớp phủ cơ bản</td></tr></table></div>
+<h3>Megane (Nhật Bản, dòng UV3G)</h3>
+<p><b>Thế mạnh:</b> tròng mỏng cho cận nặng, và lớp phủ kháng virus Ag+. Theo bảng giá hiệu lực 05-2026. Tất cả lợi ích là lời của hãng.</p>
+<div class='wrap'><table><tr><th>Dòng</th><th>Loại tròng</th><th>Chiết suất / dải độ</th><th>Công nghệ và lớp phủ</th><th>Khách có nỗi đau hoặc nhu cầu gì</th></tr><tr><td>UV3G Hyper Protection, 1.74 Double AS</td><td>Tròng mỏng cho cận nặng (Double Aspheric)</td><td>1.74. Dải độ theo bảng: cầu -2.00 đến -15.00 tuỳ nhóm, có giới hạn loạn</td><td>Hãng nêu mỏng hơn 45%. Chặn ánh sáng xanh, UV và HEV. Bảng giá: 3.800.000 đồng một cặp</td><td>Khách cận nặng ngại tròng dày, muốn bảo vệ UV và ánh sáng xanh</td></tr><tr><td>Ultra Protection Anti-Virus AG+, 1.60 AS Ultra và 1.67 AS Ultra</td><td>Tròng cận trung bình đến nặng (aspheric)</td><td>1.60 và 1.67</td><td>Lớp phủ ion bạc Ag+ kháng virus (hãng nêu 4 tác hại). Hãng nêu chống trầy gấp 2 lần tròng thường. Giá: 1.290.000 đồng (1.60) và 1.600.000 đồng (1.67) một cặp</td><td>Khách ngại vi khuẩn, hay trầy kính, cần tròng mỏng vừa phải</td></tr></table></div>
+<p class='muted'>Bảng giá Megane ghi áp dụng cho gọng khung, cước hoặc khoan. Hãng khác phải đối chiếu bảng giá riêng.</p>
+<h3>Nikon</h3>
+<p class='muted'>Chưa có tài liệu Nikon mới trong thư mục, nên chưa liệt kê dòng sản phẩm để tránh thông tin sai. Cần đối chiếu tài liệu hiện hành trước khi tư vấn.</p>
+<h3>Chọn hãng theo nhu cầu, cách nhìn nhanh</h3>
+<div class="wrap"><table>
+<tr><th>Nhu cầu của khách</th><th>Hãng và dòng có thể cân nhắc</th><th>Lưu ý</th></tr>
+<tr><td>Trẻ em cận, muốn làm chậm tiến triển</td><td>Essilor Stellest, Zeiss KSCT, Rodenstock MyCon 2</td><td>Cần khám bác sĩ mắt, không hứa chữa khỏi</td></tr>
+<tr><td>Cận nặng, muốn tròng mỏng</td><td>Megane 1.74 UV3G, Rodenstock B.I.G. NORM 1.74, Essilor 1.74</td><td>Đối chiếu dải độ và giá thực tế</td></tr>
+<tr><td>Làm máy tính nhiều</td><td>Rodenstock Ergo, Essilor Eyezen, Zeiss SmartLife Digital</td><td>Văn phòng không dùng để lái xe</td></tr>
+<tr><td>Đa tròng cá nhân hóa theo mắt</td><td>Rodenstock B.I.G., Zeiss SmartLife Individual 3</td><td>Cần số đo đầy đủ, giá thường cao</td></tr>
+<tr><td>Đi nắng, đổi màu</td><td>Essilor Transitions, Rodenstock Colormatic X</td><td>Ít tối khi ngồi trong xe</td></tr>
+<tr><td>Ưu tiên chống virus, kháng khuẩn</td><td>Megane AG+, Zeiss DuraVision AntiVirus Platinum UV, Essilor Max AZ</td><td>Là lời quảng cáo của hãng, không thay vệ sinh</td></tr>
+</table></div>
+`,
+ quiz:[
+  {q:"Theo bảng giá 05-2026, tròng Megane 1.74 Double AS UV3G có giá khoảng bao nhiêu một cặp?", o:["1.290.000 đồng","1.600.000 đồng","3.800.000 đồng"], a:2, why:"Bảng giá ghi 3.800.000 vnd cho mỗi cặp tròng 1.74 Double AS UV3G."},
+  {q:"Essilor nêu Stellest giảm tiến triển cận bao nhiêu sau 2 năm so với đơn tròng?", o:["10%","71%","100%"], a:1, why:"Đó là số liệu hãng nêu. Khi tư vấn cần nói rõ là theo hãng."},
+  {q:"Zeiss SmartLife dựa trên công nghệ nào để tính tròng?", o:["SmartView 2.0 theo tâm xoay mắt","Eyezen Boost","Solitaire LayR"], a:0, why:"SmartView 2.0 tính toán theo tâm xoay mắt. Eyezen là của Essilor, Solitaire là của Rodenstock."},
+  {q:"Rodenstock B.I.G. NORM khác biệt chính ở điểm nào?", o:["Dùng mắt chuẩn chung cho mọi người","Tính theo mô hình mắt sinh trắc học đo riêng từng người","Chỉ có ở tròng cận nhẹ"], a:1, why:"Hãng dùng máy DNEye để đo các thông số mắt từng người và tính tròng riêng."},
+  {q:"Rodenstock khuyến cáo loại tròng nào không dùng để lái xe?", o:["Đơn tròng xa","Đa tròng văn phòng Ergo","Tròng phân cực"], a:1, why:"Tròng văn phòng có vùng nhìn xa hẹp. Catalogue ghi rõ không dùng để lái xe."},
+  {q:"Khách sống ở vùng nóng, hay đi nắng, muốn tròng đổi màu đậm. Dòng Rodenstock nào nên gợi ý đầu tiên?", o:["Colormatic X vì nhanh nhất ở mọi khí hậu","Colormatic Dark, vì hãng nêu tối tới 78% ở 35 độ C","Solitaire Lite vì rẻ nhất"], a:1, why:"Colormatic Dark được hãng định vị cho khí hậu nóng và tối đậm nhất. Đây là số của hãng, cần đối chiếu trước khi cam kết."}
+ ],
+ checks:[
+  "Nói được thế mạnh chính của Essilor, Zeiss, Rodenstock, Megane trong một câu mỗi hãng",
+  "Gợi ý được một dòng cho 3 nhu cầu: trẻ cận, cận nặng, làm máy tính",
+  "Biết hãng nào có tròng kiểm soát cận thị cho trẻ",
+  "Biết khi nào phải đối chiếu tài liệu trước khi cam kết với khách"
+ ]
+},
+{
+ id:"m6", short:"6. Kỹ năng tư vấn", title:"Kỹ năng hỏi và xử lý phản đối",
+ intro:"Tư vấn giỏi bắt đầu từ việc hỏi đúng, không phải đọc tên tròng. Phần này luyện cách hỏi, giải thích đánh đổi và xử lý phản đối.",
+ lessons:`
+<h3>Quy trình tư vấn sáu bước</h3>
+<ol>
+<li><b>Hỏi nhu cầu:</b> công việc, thời gian nhìn màn hình, có lái xe ban đêm không, có chơi thể thao hoặc đi biển không.</li>
+<li><b>Xem đơn:</b> đọc đúng SPH, CYL, AXIS, ADD, PD. Hỏi khám lần cuối khi nào.</li>
+<li><b>Đề xuất chiết suất:</b> theo độ lớn và gọng khách chọn.</li>
+<li><b>Đề xuất loại tròng:</b> theo tuổi và nhu cầu nhìn xa, gần, trung gian.</li>
+<li><b>Đề xuất lớp phủ:</b> theo nhu cầu thật, không bán tất cả.</li>
+<li><b>Nói đánh đổi và chốt:</b> giải thích giá, giới hạn, thời gian làm quen, rồi để khách quyết định.</li>
+</ol>
+<h3>Câu hỏi nên dùng</h3>
+<ul>
+<li>"Anh/chị dành bao nhiêu giờ mỗi ngày nhìn màn hình?"</li>
+<li>"Anh/chị có hay lái xe buổi tối không?"</li>
+<li>"Lần khám mắt gần nhất là khi nào, có thấy thay đổi gì không?"</li>
+<li>"Anh/chị ưu tiên mỏng nhẹ, bền, hay giá dễ chịu hơn?"</li>
+</ul>
+<h3>Xử lý phản đối thường gặp</h3>
+<div class="wrap"><table>
+<tr><th>Khách nói</th><th>Nên làm</th><th>Nên tránh</th></tr>
+<tr><td>"Đắt quá, bên kia rẻ hơn."</td><td>Hỏi khách đang so sánh gì, giải thích khác biệt về chất liệu, lớp phủ, thiết kế. Đề xuất lựa chọn theo ngân sách</td><td>Nói bên kia kém chất lượng khi chưa biết sản phẩm</td></tr>
+<tr><td>"Đa tròng có chóng mặt không?"</td><td>Nói thật: lúc đầu có thể, thường quen trong 1 đến 2 tuần. Dặn cách đeo và khi nào cần kiểm tra lại</td><td>Nói không bao giờ bị</td></tr>
+<tr><td>"Tôi chỉ cần kính đọc sách."</td><td>Hỏi thêm về nhìn xa và đi lại. Nếu đúng nhu cầu thì gợi ý kính đọc, không ép đa tròng</td><td>Bán đa tròng khi khách không cần</td></tr>
+<tr><td>"Đơn một năm trước vẫn đúng, không cần khám."</td><td>Đề nghị đo lại để chắc, vì mắt có thể thay đổi</td><td>Đặt đơn cũ mà không kiểm tra</td></tr>
+<tr><td>"Tròng này có chữa cận được không?"</td><td>Nói rõ tròng chỉ bù độ, và một số tròng làm chậm tiến triển ở trẻ, không chữa khỏi</td><td>Hứa chữa cận</td></tr>
+</table></div>
+<h3>Khi nào không nên bán ngay</h3>
+<ul>
+<li>Khách có triệu chứng bất thường như đau mắt, nhìn mờ đột ngột, nhìn đôi. Cần khuyên khám bác sĩ trước.</li>
+<li>Đơn quá cũ hoặc không đủ thông số đo.</li>
+<li>Khách không hiểu đánh đổi và đang bị thúc ép quyết định.</li>
+</ul>
+<div class="tip warn"><b>Điều không được làm:</b> hứa khỏi cận, hứa không bao giờ mỏi mắt, nói về hãng khác để hạ giá, hoặc chốt khi khách chưa hiểu.</div>
+`,
+ quiz:[
+  {q:"Khách nói: bên kia rẻ hơn nhiều. Phản ứng tốt nhất là?", o:["Giảm giá ngay để chốt","Hỏi họ đang so sánh gì, giải thích khác biệt chất liệu và lớp phủ, đề xuất theo ngân sách","Nói bên kia là hàng kém chất lượng"], a:1, why:"Hỏi trước để hiểu so sánh. Giải thích khác biệt thật giúp khách tự quyết."},
+  {q:"Khách hỏi đa tròng có chóng mặt không. Trả lời trung thực nhất?", o:["Không bao giờ","Lúc đầu có thể, thường quen trong 1 đến 2 tuần. Nếu lâu hơn cần kiểm tra lại đo","Tròng này không có vùng méo"], a:1, why:"Nói thật về giai đoạn làm quen và điều kiện cần kiểm tra lại."},
+  {q:"Trước khi gợi ý tròng, việc đầu tiên nên làm là?", o:["Hỏi giá khách muốn","Hỏi công việc, thời gian nhìn màn hình, lái xe, và đơn hiện tại","Hỏi màu gọng"], a:1, why:"Nhu cầu quyết định loại tròng và lớp phủ. Hỏi nhu cầu trước là nền tảng."},
+  {q:"Khách lớn tuổi nói chỉ cần kính đọc sách. Nên làm gì?", o:["Bán đa tròng ngay","Hỏi thêm về nhìn xa và đi lại, nếu đúng nhu cầu thì gợi ý kính đọc, không ép","Từ chối bán"], a:1, why:"Đúng nhu cầu mới là tư vấn tốt. Ép bán làm mất khách về lâu dài."},
+  {q:"Khách nói đơn một năm trước vẫn đúng, không cần khám lại. Nên làm gì?", o:["Chấp nhận, đặt ngay","Đề nghị đo lại để chắc, vì mắt có thể thay đổi theo thời gian","Đổi sang đơn của người khác"], a:1, why:"Đơn cũ không đảm bảo đúng. Đo lại bảo vệ cả khách lẫn cửa hàng."},
+  {q:"Khách hỏi tròng này có chữa cận được không. Trả lời đúng nhất?", o:["Có, chữa hết cận","Tròng chỉ bù độ; một số tròng làm chậm tiến triển ở trẻ, không chữa khỏi","Không liên quan đến tròng"], a:1, why:"Cần nói đúng chức năng. Hứa chữa cận là sai và có thể gây hậu quả."}
+ ],
+ checks:[
+  "Hỏi được 4 câu nhu cầu trước khi gợi ý tròng",
+  "Xử lý được 3 phản đối thường gặp: đắt quá, chóng mặt, chỉ cần kính đọc",
+  "Giải thích được đánh đổi giữa các lựa chọn bằng lời khách hiểu",
+  "Biết khi nào khuyên khách khám lại trước khi bán"
+ ]
+}
+];
+
+const SCENARIOS = [
+{
+ id:"s1", title:"Thử thách 1: Nhân viên văn phòng 45 tuổi",
+ profile:"Chị 45 tuổi, làm kế toán, nhìn máy tính khoảng 8 tiếng mỗi ngày. Đơn: OD −1.50, OS −1.25, ADD +1.75, PD 61. Gọng chị chọn khá lớn. Ngân sách vừa phải. Chị hay đọc tài liệu giấy và không lái xe ban đêm.",
+ steps:[
+  {q:"Chiết suất nên chọn?", o:["1.74 vì mỏng nhất","1.50 hoặc 1.56 vì độ nhẹ, không cần chiết suất cao","Polycarbonate vì cần chống va đập"], a:1, why:"Độ nhẹ không cần chiết suất cao. Gọng lớn chỉ làm tròng hơi dày hơn, vẫn ổn với 1.56."},
+  {q:"Loại tròng phù hợp nhất?", o:["Đơn tròng xa","Đa tròng thường, vùng trung gian hẹp","Tròng văn phòng hoặc đa tròng có vùng trung gian tốt cho màn hình"], a:2, why:"Chị nhìn màn hình 8 tiếng và cần nhìn gần. Vùng trung gian quan trọng hơn vùng nhìn xa."},
+  {q:"Lớp phủ nên đề xuất?", o:["Chỉ chống trầy","AR và chống trầy; giảm lóa màn hình, nói rõ ánh sáng xanh là lợi ích hạn chế","Phân cực"], a:1, why:"AR hữu ích khi nhìn màn hình. Không cần phân cực vì ít ra nắng."},
+  {q:"Điều cần kiểm tra trước khi đặt?", o:["Không cần đo gì thêm","PD và chiều cao đo đúng với gọng chị chọn; đơn có còn mới không","Chỉ cần đơn"], a:1, why:"Đa tròng cần đo chính xác. Gọng lớn hay nhỏ cũng ảnh hưởng chiều cao đo."},
+  {q:"Lời nói với chị nên là?", o:["Ai làm máy tính cũng phải dùng đa tròng này","Em khuyên tròng văn phòng vì chị nhìn màn hình gần nhiều; cần 1 đến 2 tuần làm quen, vùng nhìn xa hơi hẹp hơn","Tròng này chống ánh sáng xanh 100%, khỏi mỏi mắt"], a:1, why:"Nói đánh đổi và thời gian làm quen. Không hứa quá về ánh sáng xanh."}
+ ]
+},
+{
+ id:"s2", title:"Thử thách 2: Học sinh 16 tuổi cận tăng nhanh",
+ profile:"Em 16 tuổi, cận −3.75 mỗi mắt, đang tăng nhanh trong hai năm. Em chơi bóng đá và không muốn kính dễ vỡ. Phụ huynh lo cận tăng và muốn làm chậm tiến triển. Đơn gần nhất khám cách đây 6 tháng.",
+ steps:[
+  {q:"Chất liệu nên chọn?", o:["Chiết suất 1.74 vì mỏng nhất","Polycarbonate hoặc Trivex vì chịu va đập tốt cho người chơi thể thao","CR-39 1.50 vì rẻ nhất"], a:1, why:"Trẻ chơi thể thao cần tròng bền va đập. Độ −3.75 không cần chiết suất quá cao."},
+  {q:"Loại tròng nên đề xuất?", o:["Đa tròng cho người lớn","Tròng kiểm soát cận thị cho trẻ, theo tư vấn bác sĩ mắt","Hai tròng"], a:1, why:"Phụ huynh muốn làm chậm tiến triển. Cần bác sĩ xác nhận có phù hợp hay không."},
+  {q:"Lớp phủ nên đề xuất?", o:["Đổi màu đậm","Chống trầy và AR; cân nhắc gọng và tròng chắc cho thể thao","Râm đen cho đẹp"], a:1, why:"Chống trầy phù hợp với hoạt động hằng ngày. Đổi màu đậm không cần thiết và có thể làm tối khi cần sáng."},
+  {q:"Trước khi báo giá cần làm gì?", o:["Chỉ báo giá","Đề nghị khám lại mắt để xác nhận độ và tư vấn kiểm soát cận; đo PD","Đưa thẳng tròng 1.74"], a:1, why:"Đơn đã 6 tháng và cận đang tăng nhanh. Cần khám lại để chắc chắn trước khi đặt."},
+  {q:"Lời nói với phụ huynh nên là?", o:["Tròng này chữa khỏi cận","Đây là giải pháp làm chậm tiến triển theo nghiên cứu của hãng, không chữa khỏi; cần tái khám định kỳ theo bác sĩ","Không cần khám lại vì đã có kính"], a:1, why:"Nói đúng chức năng và vai trò của bác sĩ. Hứa chữa khỏi là sai."}
+ ]
+},
+{
+ id:"s3", title:"Thử thách 3: Khách 62 tuổi, lái xe đêm, hay đi biển",
+ profile:"Ông 62 tuổi, lão thị và cận nhẹ, ADD +2.25, PD 64. Ông hay lái xe máy buổi tối và thường đi câu cá buổi sáng ngoài nắng. Ông hỏi có tròng nào vừa đẹp vừa tiện. Ngân sách của ông cao.",
+ steps:[
+  {q:"Loại tròng nên đề xuất?", o:["Đơn tròng xa","Đa tròng cao cấp có vùng nhìn xa tốt; cân nhắc tròng riêng để lái xe ban đêm","Chỉ hai tròng"], a:1, why:"Ông cần cả nhìn xa khi lái và nhìn gần. Cao cấp cho phép thiết kế vùng nhìn tốt hơn."},
+  {q:"Lớp phủ nên đề xuất?", o:["Đổi màu là đủ","AR để giảm lóa đèn ban đêm; phân cực hoặc râm riêng cho lúc đi biển","Chỉ phân cực, bỏ AR"], a:1, why:"Lái đêm cần AR. Đi biển cần phân cực hoặc râm. Hai nhu cầu khác nhau nên có thể cần hai cặp."},
+  {q:"Hãng và dòng nào phù hợp với ngân sách cao và nhu cầu cá nhân hóa?", o:["Megane 1.60 AS Ultra vì rẻ","Dòng cao cấp, đo cá nhân hóa như Zeiss Individual hoặc Rodenstock B.I.G. NORM, đối chiếu giá thực tế","Bất kỳ loại nào rẻ nhất"], a:1, why:"Ngân sách cao cho phép đo cá nhân hóa. Vẫn phải đối chiếu tên dòng và giá."},
+  {q:"Điều cần đo kỹ trước khi đặt?", o:["Không cần đo","PD và chiều cao đo; kiểm tra lại độ vì tuổi này dễ thay đổi","Chỉ PD"], a:1, why:"Đa tròng cần đo đủ thông số. Tuổi này cũng cần kiểm tra lại độ."},
+  {q:"Lời nói về đi biển nên là?", o:["Tròng này che hoàn toàn mọi tia UV và thay được mọi kính râm","Tròng phân cực giúp giảm chói mặt nước; có thể cân nhắc tròng râm hoặc phân cực riêng cho lúc đi biển","Không cần gì thêm vì đã có đa tròng"], a:1, why:"Phân cực giảm chói, nhưng không thay được mọi nhu cầu. Không hứa quá về UV."}
+ ]
+},
+{
+ id: 's4', title: 'Thử thách 4: Anh 28 tuổi, làm lập trình, cận nặng vừa',
+ profile: 'Anh 28 tuổi, làm lập trình, nhìn màn hình khoảng 10 tiếng mỗi ngày. Đơn: OD −4.50, OS −4.25, không có ADD, PD 65. Anh thích gọng nhỏ mảnh, ngân sách vừa phải. Anh hay lái xe đến công ty lúc trời còn tối.',
+ steps: [
+  {q: 'Chiết suất nên chọn?', o: ['1.50 vì gọng nhỏ không cần', '1.67 vì độ khoảng −4.50 và gọng nhỏ, tròng gọn hơn; nói rõ đánh đổi về viền màu', '1.74 vì luôn tốt nhất'], a: 1, why: 'Với độ này, 1.67 cân bằng giữa mỏng và viền màu. Cần nói rõ đánh đổi để khách tự chọn.'},
+  {q: 'Loại tròng nên đề xuất?', o: ['Đa tròng vì làm máy tính', 'Đơn tròng vì chưa có ADD; nếu anh mỏi mắt khi nhìn màn hình lâu thì kiểm tra thêm', 'Hai tròng'], a: 1, why: 'Không có ADD thì không cần đa tròng. Mỏi mắt lâu vẫn cần kiểm tra lại đơn.'},
+  {q: 'Lớp phủ nên đề xuất?', o: ['Chỉ chống trầy', 'AR để giảm lóa đèn đêm và màn hình, kèm chống trầy; không chọn đổi màu vì lái xe ban đêm cần sáng', 'Râm đen'], a: 1, why: 'Lái xe ban đêm cần tròng trong, AR là lựa chọn đúng. Đổi màu hoặc râm làm tối hơn lúc cần sáng.'},
+  {q: 'Điều cần kiểm tra trước khi đặt?', o: ['Chỉ đo PD', 'PD và đo kỹ để tròng không bị cắt khi đặt vào gọng nhỏ; kiểm tra đơn nếu anh đã đeo lâu', 'Không cần đo'], a: 1, why: 'Gọng nhỏ dễ làm tròng bị cắt và sai tâm. Cần đo chính xác.'},
+  {q: 'Lời nói với anh nên là?', o: ['Tròng này sẽ giúp anh hết mỏi mắt hoàn toàn', 'Tròng 1.67 mỏng hơn, nhưng có thể thấy viền màu nhẹ ở rìa khi nhìn lệch; em để anh so sánh rồi chọn', 'Chọn tròng nào cũng như nhau'], a: 1, why: 'Nói đánh đổi và để khách tự quyết. Không hứa hết mỏi mắt.'}
+ ]
+},
+{
+ id: 's5', title: 'Thử thách 5: Ông 52 tuổi, chỉ cần kính đọc sách',
+ profile: 'Ông 52 tuổi, không cận, không viễn, đơn chỉ có ADD +1.50. Ông nói chỉ cần đọc báo và sách buổi sáng, không đi lại nhiều. Ngân sách của ông tiết kiệm.',
+ steps: [
+  {q: 'Loại tròng nên đề xuất?', o: ['Đa tròng cao cấp vì bền', 'Kính đọc đơn tròng vì ông chỉ cần nhìn gần; hỏi thêm về nhìn xa nếu ông có đi lại', 'Đa tròng nhiều vùng'], a: 1, why: 'Đúng nhu cầu và đúng ngân sách. Ép đa tròng là sai.'},
+  {q: 'Chiết suất nên chọn?', o: ['1.74 vì mỏng nhất', '1.50 vì không cận, không viễn nên không cần mỏng; chọn giá hợp lý', 'Polycarbonate bắt buộc'], a: 1, why: 'Không cận, không viễn thì không cần chiết suất cao.'},
+  {q: 'Lớp phủ nên đề xuất?', o: ['Đổi màu', 'Chống trầy; AR nếu ông hay đọc dưới đèn; không cần lớp đắt tiền', 'Phân cực cho đọc sách'], a: 1, why: 'Đọc sách trong nhà không cần phân cực hay đổi màu.'},
+  {q: 'Cần hỏi hoặc làm gì thêm?', o: ['Hỏi ông có khó nhìn xa khi đi lại không; nếu có, đề nghị khám lại', 'Không cần hỏi gì', 'Chỉ đo PD'], a: 0, why: 'Chỉ nhìn gần không có nghĩa là không cần kiểm tra nhìn xa. Hỏi trước khi chốt.'},
+  {q: 'Lời nói với ông nên là?', o: ['Kính này là tốt nhất cho mọi việc', 'Với nhu cầu đọc sách của ông, kính đọc đơn tròng là lựa chọn tiết kiệm và hợp lý; nếu ông cần đi lại xa, mình sẽ cân nhắc thêm', 'Ông không cần đi khám mắt bao giờ'], a: 1, why: 'Đúng nhu cầu, đúng ngân sách, và mở đường cho việc kiểm tra thêm.'}
+ ]
+},
+{
+ id: 's6', title: 'Thử thách 6: Chị 38 tuổi phàn nàn đa tròng mua nơi khác',
+ profile: 'Chị 38 tuổi mua đa tròng ở nơi khác hai tuần trước. Chị than khó nhìn và chóng mặt khi đi xe máy. Chị đưa đơn ghi ADD +2.00 nhưng không có PD, và không nhớ chiều cao đo.',
+ steps: [
+  {q: 'Nguyên nhân có khả năng cao nhất?', o: ['Chị chỉ đang lo lắng', 'Chưa quen vùng méo, hoặc đo PD và chiều cao đo chưa chuẩn; đơn thiếu PD', 'Kính bị lỗi vật liệu nên bỏ'], a: 1, why: 'Thiếu PD trên đơn là dấu hiệu đo chưa đủ. Cần kiểm tra thông số trước khi kết luận.'},
+  {q: 'Việc cần làm đầu tiên?', o: ['Bảo chị đeo thêm vài tháng', 'Kiểm tra lại PD, chiều cao đo và đơn; xác nhận gọng và độ lệch; xử lý theo chính sách cửa hàng', 'Đổi tròng khác ngay không kiểm tra'], a: 1, why: 'Kiểm tra trước, rồi mới quyết định cách xử lý. Không đổ lỗi và không hứa vội.'},
+  {q: 'Khi chị đi xe máy, cần lưu ý gì?', o: ['Đeo đa tròng văn phòng để lái', 'Không dùng đa tròng văn phòng để lái; kiểm tra lại loại tròng để có vùng nhìn xa tốt khi di chuyển', 'Đeo kính đọc để đi'], a: 1, why: 'Lái xe cần vùng nhìn xa rõ. Tròng văn phòng không phù hợp cho việc này.'},
+  {q: 'Cần ghi chép gì?', o: ['Không cần ghi', 'Ghi lại đơn, số đo, triệu chứng và hẹn kiểm tra lại sau một tuần', 'Xóa hồ sơ cũ'], a: 1, why: 'Ghi chép bảo vệ cả khách lẫn cửa hàng và giúp theo dõi.'},
+  {q: 'Lời nói với chị nên là?', o: ['Lỗi do chị, không liên quan đến kính', 'Em hiểu chị đang khó chịu. Mình sẽ kiểm tra lại số đo và đơn để tìm nguyên nhân, không đổ lỗi, và hẹn chị quay lại sau một tuần', 'Kính đó không tốt, bên em mới là tốt nhất'], a: 1, why: 'Thấu hiểu, không đổ lỗi, không nói xấu cửa hàng khác.'}
+ ]
+}
+];
+
+const ALL_Q = MODULES.flatMap(m => m.quiz.map(q => Object.assign({}, q, {mid:m.id})));
+const VIEWS = [["trang-chu","Lộ trình & mức độ"]].concat(MODULES.map(m => [m.id, m.short]), [["thu-thach","7. Thử thách tình huống"],["tu-van","Công cụ gợi ý"],["bai-thi","Bài thi tổng"]]);
+const app = document.getElementById("app");
+const navEl = document.getElementById("nav");
+const ui = {};
+let examQs = [];
+let lastView = "";
+
+function prog(){ try { const p = JSON.parse(localStorage.getItem("kinh-tien-do")) || {}; p.checks = p.checks || {}; p.scen = p.scen || {}; return p; } catch(e){ return {checks:{}, scen:{}}; } }
+function saveProg(p){ try { localStorage.setItem("kinh-tien-do", JSON.stringify(p)); } catch(e){} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+// Mức độ: 0 chưa đạt, 1 cơ bản (quiz >= 67%, tức 4/6), 2 thành thạo (quiz >= 83%, tức 5/6, và đã tự kiểm đủ)
+function modLevel(mid){
+  const p = prog(); const m = MODULES.find(x => x.id === mid);
+  const best = p[mid] || 0;
+  const ck = p.checks[mid] || [];
+  const allChecked = ck.length === m.checks.length && ck.every(Boolean);
+  if (best >= 83 && allChecked) return 2;
+  if (best >= 67) return 1;
+  return 0;
+}
+function scenPct(sid){ return (prog().scen || {})[sid] || 0; }
+function readiness(){
+  const modsOk = MODULES.every(m => modLevel(m.id) === 2);
+  const scenOk = SCENARIOS.every(s => scenPct(s.id) >= 80);
+  const p = prog();
+  const examOk = (p.exam || 0) >= 85;
+  return {modsOk, scenOk, examOk, all: modsOk && scenOk && examOk};
+}
+const LVL_NAME = ["Chưa đạt", "Cơ bản", "Thành thạo"];
+
+function renderNav(cur){
+  navEl.innerHTML = '<div class="brand">Học kính mắt A-Z</div><ul style="list-style:none;padding:0;margin:0">' +
+    VIEWS.map(v => '<li><a href="#' + v[0] + '" class="' + (v[0]===cur?"on":"") + '"' + (v[0]===cur?' aria-current="page"':'') + '>' + esc(v[1]) + '</a></li>').join("") + '</ul>';
+}
+
+function qHTML(prefix, qs){
+  const s = ui[prefix] || {answers:{}, checked:false};
+  return qs.map((q,i) => {
+    const name = prefix + "-" + i;
+    const sel = s.answers[name];
+    let fb = "";
+    if (s.checked) {
+      const ok = sel === q.a;
+      fb = '<div class="fb ' + (ok?"ok":"bad") + '">' + (ok ? "Đúng. " : "Chưa đúng. Đáp án: " + esc(q.o[q.a]) + ". ") + esc(q.why) + '</div>';
+    }
+    return '<div class="q"><p style="margin:0 0 6px"><b>Câu ' + (i+1) + '.</b> ' + esc(q.q) + '</p>' +
+      q.o.map((o,j) => '<label><input type="radio" name="' + name + '" value="' + j + '"' + (sel===j?" checked":"") + '> ' + esc(o) + '</label>').join("") + fb + '</div>';
+  }).join("");
+}
+
+function scoreOf(prefix, qs){
+  const s = ui[prefix];
+  return qs.reduce((n,q,i) => n + (s.answers[prefix+"-"+i] === q.a ? 1 : 0), 0);
+}
+
+function quizBlock(prefix, qs, passLine, retryAct){
+  const s = ui[prefix] || {answers:{}, checked:false};
+  let head = "";
+  if (s.checked) {
+    const sc = scoreOf(prefix, qs);
+    const pct = Math.round(sc / qs.length * 100);
+    head = '<p class="score">Điểm: ' + sc + '/' + qs.length + ' (' + pct + '%) ' + (pct>=passLine ? "— Đạt" : "— Chưa đạt, ôn lại rồi làm lại") + '</p>';
+  }
+  const btns = s.checked
+    ? '<button class="btn ghost" data-act="' + retryAct + '">Làm lại</button>'
+    : '<button class="btn" data-act="check" data-m="' + prefix + '">Chấm điểm</button>';
+  return head + qHTML(prefix, qs) + '<div class="row">' + btns + '</div>';
+}
+
+function lvlBadge(mid){
+  const l = modLevel(mid);
+  return '<span class="lvl l' + l + '">' + LVL_NAME[l] + '</span>';
+}
+
+function moduleHTML(m){
+  const idx = MODULES.indexOf(m);
+  const next = idx < MODULES.length-1 ? MODULES[idx+1] : null;
+  const p = prog();
+  const best = p[m.id] || 0;
+  const ck = p.checks[m.id] || [];
+  const checks = '<div class="check">' + m.checks.map((t,i) =>
+    '<label><input type="checkbox" data-act="tick" data-m="' + m.id + '" data-i="' + i + '"' + (ck[i]?" checked":"") + '> ' + esc(t) + '</label>').join("") + '</div>';
+  return '<h2>' + esc(m.title) + '</h2><p class="muted">' + esc(m.intro) + '</p>' + m.lessons +
+    '<h3>Tự kiểm: bạn có tự giải thích được không?</h3>' +
+    '<div class="card"><p class="muted" style="margin-top:0">Tick khi bạn tự nói được điều đó bằng lời của mình, không cần nhìn tài liệu.</p>' + checks + '</div>' +
+    '<h3>Bài kiểm tra</h3>' +
+    '<div class="card"><p class="status">Điểm cao nhất: ' + best + '%. Cơ bản cần 67% (4/6 câu). Thành thạo cần 83% (5/6 câu) và tick đủ tự kiểm.</p>' +
+    '<p>Mức hiện tại: ' + lvlBadge(m.id) + '</p>' +
+    quizBlock(m.id, m.quiz, 83, "retry") + '</div>' +
+    '<div class="row">' + (idx>0 ? '<a class="btn ghost" href="#' + MODULES[idx-1].id + '">← Bài trước</a>' : '<span></span>') +
+    (next ? '<a class="btn" href="#' + next.id + '">Bài tiếp theo →</a>' : '<a class="btn" href="#thu-thach">Sang thử thách tình huống →</a>') + '</div>';
+}
+
+function scenarioHTML(sc){
+  const s = ui[sc.id] || {answers:{}, checked:false};
+  let head = "";
+  if (s.checked) {
+    let n = 0; sc.steps.forEach((st,i) => { if (s.answers[sc.id+"-"+i] === st.a) n++; });
+    const pct = Math.round(n / sc.steps.length * 100);
+    head = '<p class="score">Đúng ' + n + '/' + sc.steps.length + ' (' + pct + '%) ' + (pct>=80 ? "— Đạt" : "— Chưa đạt, xem lại bài và làm lại") + '</p>';
+  }
+  const steps = sc.steps.map((st,i) => {
+    const name = sc.id + "-" + i;
+    const sel = s.answers[name];
+    let fb = "";
+    if (s.checked) { const ok = sel === st.a; fb = '<div class="fb ' + (ok?"ok":"bad") + '">' + (ok?"Đúng. ":"Chưa đúng. Đáp án: " + esc(st.o[st.a]) + ". ") + esc(st.why) + '</div>'; }
+    return '<div class="q"><p style="margin:0 0 6px"><b>Bước ' + (i+1) + '.</b> ' + esc(st.q) + '</p>' +
+      st.o.map((o,j) => '<label><input type="radio" name="' + name + '" value="' + j + '"' + (sel===j?" checked":"") + '> ' + esc(o) + '</label>').join("") + fb + '</div>';
+  }).join("");
+  const btn = s.checked
+    ? '<button class="btn ghost" data-act="scen-retry" data-s="' + sc.id + '">Làm lại</button>'
+    : '<button class="btn" data-act="scen-check" data-s="' + sc.id + '">Chấm điểm</button>';
+  return '<div class="card"><h3 style="margin-top:0">' + esc(sc.title) + '</h3><div class="profile">' + esc(sc.profile) + '</div>' + head + steps + '<div class="row">' + btn + '</div></div>';
+}
+
+function thuThachHTML(){
+  return '<h2>7. Thử thách tình huống</h2>' +
+    '<p class="muted">Sáu khách với nhu cầu khác nhau. Mỗi khách có năm bước: chiết suất, loại tròng, lớp phủ, việc cần kiểm tra, và lời nói. Cần đúng ít nhất 4 trên 5 bước mỗi khách.</p>' +
+    SCENARIOS.map(sc => scenarioHTML(sc)).join("");
+}
+
+function advisorHTML(){
+  const opt = (arr) => arr.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join("");
+  return '<h2>Công cụ gợi ý</h2>' +
+    '<p class="muted">Đây là công cụ tham khảo cho lúc bạn thực tập tư vấn. Trả lời 4 câu về khách, công cụ gợi ý theo quy tắc đã học. Không thay thế việc đo mắt và kiểm tra đơn.</p>' +
+    '<div class="card"><div class="formrow">' +
+    '<label class="f">Độ tuổi<select id="s-tuoi">' + opt([["duoi40","Dưới 40 tuổi"],["tren40","Từ 40 tuổi trở lên"]]) + '</select></label>' +
+    '<label class="f">Mức độ cận/viễn<select id="s-deg">' + opt([["khong","Không cận, không viễn"],["nhe","Nhẹ (dưới 3 độ)"],["vua","Vừa (3 đến 6 độ)"],["nang","Nặng (trên 6 độ)"]]) + '</select></label>' +
+    '<label class="f">Nhu cầu chính<select id="s-dung">' + opt([["maytinh","Làm máy tính, điện thoại nhiều"],["laixe","Hay lái xe ban đêm"],["bien","Đi biển, câu cá, nắng nhiều"],["thethao","Chơi thể thao"],["treem","Trẻ em"],["sach","Chủ yếu đọc sách, ít màn hình"]]) + '</select></label>' +
+    '<label class="f">Ngân sách<select id="s-budget">' + opt([["thap","Tiết kiệm"],["vua","Vừa phải"],["cao","Cao cấp"]]) + '</select></label>' +
+    '</div><div class="row"><button class="btn" data-act="advise">Gợi ý</button></div></div>' +
+    '<div id="adv-out"></div>';
+}
+
+function advise(v){
+  const out = [];
+  let idx;
+  if (v.dung === "treem" || v.dung === "thethao") idx = "Polycarbonate (khoảng 1.59) hoặc Trivex (khoảng 1.53): bền, chịu va đập tốt.";
+  else if (v.deg === "nang") idx = "Chiết suất cao, khoảng 1.67 hoặc 1.74, để tròng mỏng và nhẹ hơn.";
+  else if (v.deg === "vua") idx = "Chiết suất khoảng 1.60 hoặc 1.67.";
+  else if (v.deg === "nhe") idx = "Chiết suất thường, khoảng 1.50 hoặc 1.56, tiết kiệm.";
+  else idx = "Không bắt buộc chiết suất cao. Chọn theo độ bền và ngân sách.";
+  out.push(["Chất liệu & chiết suất", idx]);
+
+  let loai;
+  if (v.tuoi === "duoi40") loai = "Đơn tròng. Nếu khách có loạn thị, chọn đơn tròng có thông số loạn.";
+  else if (v.dung === "maytinh") loai = "Tròng văn phòng, hoặc đa tròng nếu khách cần nhìn xa thường xuyên.";
+  else loai = "Đa tròng. Báo khách cần 1 đến 2 tuần làm quen.";
+  if (v.tuoi === "tren40" && v.budget === "thap") loai += " Nếu ngân sách rất hạn chế, có thể gợi ý thêm kính đọc riêng.";
+  out.push(["Loại tròng", loai]);
+
+  const lp = ["Chống trầy và chống phản xạ (AR) là lựa chọn nền, nên có cho hầu hết khách"];
+  if (v.dung === "laixe") lp.push("Nhấn mạnh AR để giảm lóa đèn ban đêm");
+  if (v.dung === "maytinh") lp.push("AR giảm lóa màn hình. Chống ánh sáng xanh có thể cân nhắc, nhưng nói rõ lợi ích còn hạn chế");
+  if (v.dung === "bien") lp.push("Tròng phân cực hoặc râm, giảm chói từ mặt nước và mặt đường");
+  if (v.dung === "sach") lp.push("Đổi màu nếu khách hay đi ra nắng, nếu không thì không cần");
+  out.push(["Lớp phủ & tròng đặc biệt", lp.join(". ") + "."]);
+
+  let hang;
+  if (v.budget === "thap") hang = "Chọn dòng tầm trung của các hãng. So sánh 2 đến 3 báo giá để khách thấy lựa chọn.";
+  else if (v.budget === "vua") hang = "Essilor, Nikon hoặc Rodenstock đều có dòng tầm trung và tầm cao để tư vấn.";
+  else hang = "Zeiss, Rodenstock, hoặc dòng cao cấp của Essilor, nếu khách cần đo và thiết kế cá nhân hóa.";
+  if (v.deg === "nang") hang += " Megane UV3G 1.74 Double AS là lựa chọn mỏng cho cận nặng, giá 3.800.000 vnd/cặp, dải độ theo bảng 05-2026.";
+  else if (v.budget === "thap" || v.budget === "vua") hang += " Nếu khách cần chống virus và chống UV, ánh sáng xanh: Megane AG+ 1.60 AS Ultra (1.290.000 vnd/cặp) hoặc 1.67 AS Ultra (1.600.000 vnd/cặp).";
+  if (v.tuoi === "tren40" && v.budget !== "thap") hang += " Rodenstock B.I.G. NORM nếu khách cần đa tròng cá nhân hóa theo đo mắt.";
+  if (v.dung === "maytinh") hang += " Rodenstock Ergo (Book, PC, Room) cho công việc máy tính. Loại này không dùng để lái xe.";
+  hang += " Đối chiếu tên dòng và giá hiện hành trước khi báo khách.";
+  out.push(["Hãng gợi ý", hang]);
+
+  if (v.dung === "treem" && v.deg !== "khong") out.push(["Kiểm soát cận thị cho trẻ", "Có thể cân nhắc tròng làm chậm tiến triển cận thị: Essilor Stellest, Zeiss KSCT (MyoActive), Rodenstock MyCon 2. Nói với phụ huynh đây là giải pháp làm chậm tiến triển, không phải chữa khỏi, và cần tái khám định kỳ với bác sĩ mắt."]);
+  out.push(["Trước khi chốt", "Kiểm tra PD, chiều cao đo và đơn mới nhất. Nếu đơn đã trên 1 đến 2 năm, khuyên khách khám lại mắt."]);
+  out.push(["Lời nói mẫu", "\"Anh/chị hay làm việc gì nhiều nhất? Dựa vào nhu cầu đó, em đề xuất loại tròng này, vì lý do này. Em sẽ kiểm tra lại số đo trước khi làm.\""]);
+  return out;
+}
+
+function examHTML(){
+  const p = prog();
+  const head = '<h2>Bài thi tổng</h2><p class="muted">20 câu lấy ngẫu nhiên từ cả 6 bài. Cần đạt 85% để coi là nắm vững kiến thức.</p>' +
+    '<p class="status">Điểm cao nhất: ' + (p.exam || 0) + '%</p>';
+  if (!examQs.length) {
+    return head + '<div class="card"><button class="btn" data-act="exam-start">Bắt đầu bài thi</button></div>';
+  }
+  return head + '<div class="card">' + quizBlock("exam", examQs, 85, "exam-start") + '</div>';
+}
+
+function homeHTML(){
+  const p = prog();
+  const r = readiness();
+  const rows = MODULES.map(m => {
+    const best = p[m.id] || 0;
+    return '<tr><td><a href="#' + m.id + '">' + esc(m.title) + '</a></td><td>' + lvlBadge(m.id) + '</td><td>' + best + '%</td><td>' + (p.checks[m.id] || []).filter(Boolean).length + '/' + m.checks.length + '</td></tr>';
+  }).join("");
+  const scRows = SCENARIOS.map(s => '<tr><td><a href="#thu-thach">' + esc(s.title) + '</a></td><td>' + scenPct(s.id) + '%</td><td>' + (scenPct(s.id) >= 80 ? 'Đạt' : 'Chưa đạt') + '</td></tr>').join("");
+  const examPct = p.exam || 0;
+  return '<h1>Học kính mắt từ A-Z</h1>' +
+    '<p class="muted">Học từng bài, làm bài kiểm tra, tự kiểm, rồi qua sáu thử thách tình huống. Trang này cho bạn biết rõ mình đã đến đâu.</p>' +
+    '<div class="card"><h3 style="margin-top:0">Điều kiện "Sẵn sàng tư vấn khách"</h3>' +
+    '<ul style="list-style:none;padding:0">' +
+    '<li>' + (r.modsOk ? "✔" : "○") + ' Cả 6 bài ở mức Thành thạo (quiz từ 5/6 câu đúng và tự kiểm đủ)</li>' +
+    '<li>' + (r.scenOk ? "✔" : "○") + ' Cả 6 thử thách tình huống đạt từ 80%</li>' +
+    '<li>' + (r.examOk ? "✔" : "○") + ' Bài thi tổng đạt từ 85%</li></ul>' +
+    '<p class="ready">' + (r.all ? "Bạn đã sẵn sàng tư vấn khách." : "Bạn chưa đạt đủ điều kiện. Xem bảng bên dưới để biết còn thiếu gì.") + '</p></div>' +
+    '<h2 style="margin-top:24px">Tiến độ từng bài</h2>' +
+    '<div class="wrap"><table><tr><th>Bài</th><th>Mức</th><th>Điểm quiz</th><th>Tự kiểm</th></tr>' + rows + '</table></div>' +
+    '<h2 style="margin-top:24px">Thử thách tình huống</h2>' +
+    '<div class="wrap"><table><tr><th>Thử thách</th><th>Điểm</th><th>Kết quả</th></tr>' + scRows + '</table></div>' +
+    '<p class="status" style="margin-top:20px">Bài thi tổng: ' + examPct + '%. Tiến độ được lưu trên trình duyệt này. Thông tin hãng và tên dòng là tham khảo, đối chiếu tài liệu chính thức trước khi cam kết với khách.</p>';
+}
+
+function render(){
+  const cur = (location.hash || "#trang-chu").slice(1);
+  const id = VIEWS.some(v => v[0] === cur) ? cur : "trang-chu";
+  renderNav(id);
+  if (id === "trang-chu") app.innerHTML = homeHTML();
+  else if (id === "thu-thach") app.innerHTML = thuThachHTML();
+  else if (id === "tu-van") app.innerHTML = advisorHTML();
+  else if (id === "bai-thi") app.innerHTML = examHTML();
+  else app.innerHTML = moduleHTML(MODULES.find(m => m.id === id));
+  if (id !== lastView) window.scrollTo(0, 0);
+  lastView = id;
+}
+
+function collect(prefix, qs){
+  const answers = {};
+  for (let i = 0; i < qs.length; i++) {
+    const el = document.querySelector('input[name="' + prefix + '-' + i + '"]:checked');
+    if (el) answers[prefix + "-" + i] = +el.value;
+  }
+  return answers;
+}
+
+app.addEventListener("click", function(e){
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === "check") {
+    const mid = b.dataset.m;
+    const qs = mid === "exam" ? examQs : MODULES.find(m => m.id === mid).quiz;
+    ui[mid] = {answers: collect(mid, qs), checked: true};
+    if (mid !== "exam") {
+      const pct = Math.round(scoreOf(mid, qs) / qs.length * 100);
+      const p = prog();
+      p[mid] = Math.max(p[mid] || 0, pct);
+      saveProg(p);
+    } else {
+      const pct = Math.round(scoreOf("exam", qs) / qs.length * 100);
+      const p = prog();
+      p.exam = Math.max(p.exam || 0, pct);
+      saveProg(p);
+    }
+    render();
+  } else if (act === "retry") {
+    const mid = (location.hash || "").slice(1);
+    ui[mid] = {answers: {}, checked: false};
+    render();
+  } else if (act === "exam-start") {
+    examQs = shuffle(ALL_Q).slice(0, 20).map(q => Object.assign({}, q));
+    ui.exam = {answers: {}, checked: false};
+    render();
+  } else if (act === "scen-check") {
+    const sc = SCENARIOS.find(s => s.id === b.dataset.s);
+    ui[sc.id] = {answers: collect(sc.id, sc.steps), checked: true};
+    let n = 0; sc.steps.forEach((st,i) => { if (ui[sc.id].answers[sc.id+"-"+i] === st.a) n++; });
+    const pct = Math.round(n / sc.steps.length * 100);
+    const p = prog();
+    p.scen[sc.id] = Math.max(p.scen[sc.id] || 0, pct);
+    saveProg(p);
+    render();
+  } else if (act === "scen-retry") {
+    ui[b.dataset.s] = {answers: {}, checked: false};
+    render();
+  } else if (act === "advise") {
+    const v = {
+      tuoi: document.getElementById("s-tuoi").value,
+      deg: document.getElementById("s-deg").value,
+      dung: document.getElementById("s-dung").value,
+      budget: document.getElementById("s-budget").value
+    };
+    document.getElementById("adv-out").innerHTML = '<div class="card"><h3 style="margin-top:0">Gợi ý cho khách</h3>' +
+      advise(v).map(r => '<p style="margin:10px 0 2px"><b>' + esc(r[0]) + '</b></p><p style="margin:0">' + esc(r[1]) + '</p>').join("") +
+      '<p class="status" style="margin-top:14px">Đây là gợi ý theo quy tắc chung. Quyết định cuối cùng dựa trên đo mắt và đơn thực tế.</p></div>';
+  }
+});
+
+app.addEventListener("change", function(e){
+  const t = e.target;
+  if (t.dataset && t.dataset.act === "tick") {
+    const mid = t.dataset.m, i = +t.dataset.i;
+    const m = MODULES.find(x => x.id === mid);
+    const p = prog();
+    const arr = (p.checks[mid] || []).slice(0, m.checks.length);
+    while (arr.length < m.checks.length) arr.push(false);
+    arr[i] = t.checked;
+    p.checks[mid] = arr;
+    saveProg(p);
+    renderNav((location.hash || "#trang-chu").slice(1));
+  }
+});
+
+window.addEventListener("hashchange", render);
+render();
+
+// Đăng ký chế độ dùng ngoại tuyến (cài như app)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+</script>
+</body>
+</html>
