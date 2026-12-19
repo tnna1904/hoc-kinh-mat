@@ -125,6 +125,12 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .adv-grid .card{margin:0}
 .adv-item ul{padding-left:20px;margin:6px 0}
 .adv-item li{margin:3px 0}
+.brand-card h3{margin:2px 0 8px;font-size:22px}
+.brand-card h4{margin:14px 0 4px;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.brand-card .lines li{margin:5px 0;line-height:1.5}
+.brand-card .thanchu{background:#FFF7E6;border-radius:12px;padding:9px 12px;margin:6px 0 4px;font-size:15px}
+.brand-card .wrap{margin-top:4px}
+.brand-card table th,.brand-card table td{font-size:14px}
 </style>
 </head>
 <body>
@@ -503,6 +509,176 @@ const SCENARIOS = [
 }
 ];
 
+/* Bài 5 được trình bày lại theo kiểu dễ thuộc: thần chú, nhóm dòng, bảng "khách cần gì → nhớ dòng nào" */
+const BRAND_LESSONS = `
+<div class="tip warn"><b>Lưu ý:</b> thông tin lấy từ tài liệu hãng trong thư mục, chủ yếu là tài liệu 2026. Đây là lời quảng cáo của hãng. Trước khi cam kết với khách về tên dòng, tính năng hay giá, hãy đối chiếu với đại lý. Nikon chưa có tài liệu nên chưa được xác minh.</div>
+<h3>Cách học thuộc</h3>
+<ol>
+<li>Học mỗi ngày một hãng. Đọc <b>thần chú</b> trước, rồi nhớ các nhóm.</li>
+<li>Mỗi dòng chỉ cần nhớ ba thứ: <b>tên</b>, <b>khi nào dùng</b>, và <b>từ khóa</b> trong ngoặc hoặc in nghiêng.</li>
+<li>Cuối mỗi hãng có bảng "khách cần gì". Che bảng đi, tự nói lại. Đây là cách tư vấn thật ở quầy.</li>
+</ol>
+<div class="grid">
+
+<div class="card brand-card">
+<div class="eyebrow">Hãng 1 · Pháp</div>
+<h3>Essilor</h3>
+<p class="thanchu"><b>Thần chú:</b> "Đủ nhóm nhất: đa tròng, trẻ cận, đơn số, lớp phủ, đổi màu."</p>
+<h4>A. Đa tròng (từ dễ đến cao cấp)</h4>
+<ul class="lines">
+<li><b>Essentials Everyday Plus · Home and Work · Active Plus · Smartlens</b>: giá dễ tiếp cận. <i>Từ khóa: Active Plus dùng Trivex, bền.</i></li>
+<li><b>Liberty 3.0 · Comfort Max</b>: dễ đeo hằng ngày, đeo lâu ít khó chịu.</li>
+<li><b>XR Design · XR Track · XR Pro</b>: lần đầu đeo đa tròng, vùng nhìn rộng. <i>Từ khóa: Track = vùng gần chỉnh theo đo riêng.</i></li>
+<li><b>Physio 3.0 (Physio, Short, Fit)</b>: cao cấp, gia công tại lab Việt Nam, lớp Max AZ.</li>
+<li><b>Physio Extensee · Extensee Track</b>: cá nhân hóa toàn diện. <i>Từ khóa: khách đọc, điện thoại, máy tính nhiều.</i></li>
+<li><b>Immersia Mid · Room</b>: đa tròng văn phòng. <i>Từ khóa: không dùng để lái xe.</i></li>
+</ul>
+<h4>B. Đơn tròng kỹ thuật số</h4>
+<ul class="lines"><li><b>Eyezen Start · Plus · Pro · Max · Expert</b>: chọn theo độ tuổi và nhu cầu. <i>Từ khóa: Boost lọc ánh sáng xanh-tím 400 đến 455 nm.</i></li></ul>
+<h4>C. Trẻ đang cận</h4>
+<ul class="lines">
+<li><b>Stellest</b>: hãng nêu giảm tiến triển 71% sau 2 năm so với đơn tròng. <i>Từ khóa: 71%, 2 năm.</i></li>
+<li><b>Myopilux Max</b>: hãng nêu giảm 51%.</li>
+<li><b>Myopilux Plus</b>: hãng nêu giảm đến 38%, dành cho trẻ có lé ẩn hoặc điều tiết yếu.</li>
+</ul>
+<h4>D. Lớp phủ</h4>
+<ul class="lines">
+<li><b>Crizal Sapphire HR</b>: lóa, nhìn màn hình nhiều.</li>
+<li><b>Crizal Natural Look</b>: không màu khi nhìn lệch, ít bám, dễ lau.</li>
+<li><b>Crizal Rock</b>: chống trầy, lọc ánh sáng xanh cơ bản.</li>
+<li><b>Crizal Sun XProtect</b>: tròng mát, chặn UV.</li>
+<li><b>Max AZ</b>: lớp phủ gia công tại lab Việt Nam.</li>
+</ul>
+<h4>E. Đổi màu</h4>
+<ul class="lines"><li><b>Transitions GEN S</b>: đổi màu đậm, nhiều màu. <b>Color Touch</b>, <b>Classic</b>: dòng đổi màu khác, đối chiếu tài liệu khi cần.</li></ul>
+<h4>Khách cần gì → nhớ dòng nào</h4>
+<div class="wrap"><table>
+<tr><th>Khách</th><th>Nhớ dòng</th></tr>
+<tr><td>Lần đầu đeo đa tròng</td><td>XR Design</td></tr>
+<tr><td>Đa tròng cao cấp, gia công trong nước</td><td>Physio 3.0</td></tr>
+<tr><td>Đọc, điện thoại, máy tính nhiều</td><td>Physio Extensee</td></tr>
+<tr><td>Con cận tăng độ</td><td>Stellest</td></tr>
+<tr><td>Lóa, ngại viền màu</td><td>Crizal Natural Look, Sapphire HR</td></tr>
+<tr><td>Ra nắng liên tục</td><td>Transitions GEN S</td></tr>
+<tr><td>Ngân sách vừa phải</td><td>Essentials</td></tr>
+</table></div>
+</div>
+
+<div class="card brand-card">
+<div class="eyebrow">Hãng 2 · Đức</div>
+<h3>Zeiss</h3>
+<p class="thanchu"><b>Thần chú:</b> "SmartView = tính theo tâm xoay mắt. KSCT = trẻ cận. DuraVision = lớp phủ."</p>
+<h4>A. Đơn tròng và đa tròng SmartLife</h4>
+<ul class="lines">
+<li><b>SmartLife đơn tròng (Thin Optics)</b>: mỏng, nhẹ, nhìn rõ đến rìa.</li>
+<li><b>SmartLife Digital</b> (ADD 0.5 đến 1.25): khách mỏi khi nhìn màn hình, chưa cần đa tròng đầy đủ.</li>
+<li><b>SmartLife đa tròng</b> (ADD 0.75 đến 4.00, FrameFit+): khách tự chọn gọng.</li>
+<li><b>SmartLife Individual 3</b>: <i>từ khóa: 12,5 triệu điểm dữ liệu.</i> Khách từng đeo đa tròng mà không quen. Hãng nêu 84% người đeo nói tốt nhất để đeo cả ngày.</li>
+<li><b>SmartLife PRO</b>: cần dữ liệu từ máy Zeiss (i.Profiler Plus, VISUCORE 500, VISUREF 600 hoặc 1000).</li>
+</ul>
+<h4>B. Trẻ đang cận</h4>
+<ul class="lines"><li><b>KSCT ZEISS (MyoActive)</b>: <i>từ khóa: cần bác sĩ mắt xác nhận.</i> Số liệu Zeiss dẫn: khoảng 37,6% học sinh Việt Nam có tật khúc xạ, khoảng 29% là cận thị.</li></ul>
+<h4>C. Tròng sẵn</h4>
+<ul class="lines"><li><b>ClearView</b>: freeform, mỏng và phẳng.</li></ul>
+<h4>D. Lớp phủ</h4>
+<ul class="lines">
+<li><b>DuraVision Platinum</b>: giảm phản quang tới 50% so với AR xanh lục chuẩn. <i>Từ khóa: hết lóa.</i></li>
+<li><b>DuraVision Chrome</b>: cân bằng giá và hiệu năng. <b>Gold</b>: thẩm mỹ. <b>Plus</b> có CleanGuard: hạn chế vân tay tốt hơn 46% (theo hãng).</li>
+<li><b>BlueProtect UV</b>: lọc 35% ánh sáng xanh 400 đến 455 nm.</li>
+<li><b>BlueGuard</b>: lọc khoảng 40% ánh sáng xanh 400 đến 455 nm, chỉ cho tròng trong suốt. <i>Lợi ích chưa phải là điều chắc chắn.</i></li>
+<li><b>DuraVision AntiVirus Platinum UV</b>: kháng khuẩn theo hãng, tiêu diệt 99,9% vi khuẩn và virus trên bề mặt.</li>
+</ul>
+<h4>E. Đổi màu</h4>
+<ul class="lines"><li><b>PhotoFusion X</b>: nhiều màu (Blue, Brown, Pioneer, Grey, Extra Grey, Black, Burgundy). <i>Từ khóa: đổi màu theo màu gọng.</i></li></ul>
+<h4>Khách cần gì → nhớ dòng nào</h4>
+<div class="wrap"><table>
+<tr><th>Khách</th><th>Nhớ dòng</th></tr>
+<tr><td>Làm màn hình nhiều, mỏi mắt</td><td>SmartLife Digital, BlueGuard</td></tr>
+<tr><td>Đa tròng cá nhân hóa, khó quen</td><td>SmartLife Individual 3</td></tr>
+<tr><td>Muốn tự chọn gọng</td><td>SmartLife đa tròng (FrameFit+)</td></tr>
+<tr><td>Con cận, phụ huynh lo</td><td>KSCT ZEISS</td></tr>
+<tr><td>Lóa, bám vân tay</td><td>DuraVision Platinum</td></tr>
+<tr><td>Muốn tròng mỏng, phẳng, mua sẵn</td><td>ClearView</td></tr>
+</table></div>
+</div>
+
+<div class="card brand-card">
+<div class="eyebrow">Hãng 3 · Đức · phân phối tại Việt Nam bởi RDS Precision Optics</div>
+<h3>Rodenstock</h3>
+<p class="thanchu"><b>Thần chú:</b> "B.I.G. = đo mắt từng người. Solitaire = lớp phủ. Colormatic = đổi màu."</p>
+<h4>A. Đa tròng cá nhân hóa</h4>
+<ul class="lines">
+<li><b>B.I.G. EXACT</b>: máy DNEye đo nhiều thông số mắt. <i>Từ khóa: hãng nêu mô hình chuẩn chỉ khớp 2% mắt.</i></li>
+<li><b>B.I.G. NORM</b>: không cần máy, tính bằng AI.</li>
+</ul>
+<h4>B. Đa tròng theo thiết kế</h4>
+<ul class="lines">
+<li><b>Impression · Multigressiv · Progressiv</b>: chọn theo nhu cầu Allround, Active, Expert, Individual hoặc Road (lái xe).</li>
+<li><b>Progressiv Life</b>: bản chuẩn, cho khách mới đeo đa tròng, ngân sách vừa.</li>
+</ul>
+<h4>C. Đa tròng văn phòng</h4>
+<ul class="lines">
+<li><b>Ergo Book</b>: đọc sách. <b>Ergo PC</b>: màn hình máy tính. <b>Ergo Room</b>: làm việc trong phòng. <i>Từ khóa: không dùng để lái xe.</i></li>
+</ul>
+<h4>D. Đơn tròng</h4>
+<ul class="lines"><li><b>Mono · Mono+</b>: Mono+ hỗ trợ nhìn gần kỹ thuật số 0.5 đến 1.1 D.</li></ul>
+<h4>E. Trẻ đang cận</h4>
+<ul class="lines"><li><b>MyCon 2</b>: add từ +1.00 đến −14.00 tùy chiết suất. Cần bác sĩ mắt xác nhận.</li></ul>
+<h4>F. Lớp phủ Solitaire</h4>
+<ul class="lines">
+<li><b>LayR</b>: lóa giảm 50% so với Protect Plus 2 (theo hãng). UV400 hai mặt, chống tĩnh điện. X-tra Clean dễ lau.</li>
+<li><b>LayR Balance</b>: lọc ánh sáng xanh nhân tạo, phản xạ xanh nhạt.</li>
+<li><b>LayR Road</b>: <i>từ khóa: lái xe, giảm chói đèn xe ngược chiều.</i></li>
+<li><b>LayR Sun · PRO 410</b>: tròng râm, đi nắng nhiều. Sun chặn UV trước và sau, không làm lệch màu tròng râm.</li>
+<li><b>Protect Plus 2 · Lite</b>: lớp phủ cơ bản. <i>Từ khóa: Lite là đầu vào của hãng.</i></li>
+</ul>
+<h4>G. Đổi màu Colormatic</h4>
+<ul class="lines">
+<li><b>Colormatic X</b>: đổi màu nhanh, sáng lại nhanh hơn Colormatic 3 tới 56% (theo hãng). Có ở 1.50, 1.60, 1.67.</li>
+<li><b>Colormatic Dark</b>: đậm nhất. <i>Từ khóa: khí hậu nóng, tối tới 78% ở 35 độ C (theo hãng).</i></li>
+</ul>
+<h4>Khách cần gì → nhớ dòng nào</h4>
+<div class="wrap"><table>
+<tr><th>Khách</th><th>Nhớ dòng</th></tr>
+<tr><td>Muốn tròng khớp với mắt riêng</td><td>B.I.G. EXACT</td></tr>
+<tr><td>Đa tròng lần đầu, ngân sách vừa</td><td>Progressiv Life</td></tr>
+<tr><td>Làm máy tính</td><td>Ergo PC</td></tr>
+<tr><td>Con cận tăng độ</td><td>MyCon 2</td></tr>
+<tr><td>Lái đêm, bị chói</td><td>LayR Road</td></tr>
+<tr><td>Nắng nóng, cần đổi màu đậm</td><td>Colormatic Dark</td></tr>
+<tr><td>Ngân sách hạn chế</td><td>Lite</td></tr>
+</table></div>
+</div>
+
+<div class="card brand-card">
+<div class="eyebrow">Hãng 4 · Nhật Bản (dòng UV3G)</div>
+<h3>Megane</h3>
+<p class="thanchu"><b>Thần chú:</b> "UV3G = cận nặng, tròng mỏng. AG+ = kháng virus."</p>
+<h4>Dòng sản phẩm</h4>
+<ul class="lines">
+<li><b>UV3G Hyper Protection, 1.74 Double AS</b>: hãng nêu mỏng hơn 45%. Chặn ánh sáng xanh, UV và HEV. Dải độ: cầu −2.00 đến −15.00 tùy nhóm, có giới hạn loạn. <i>Giá: 3.800.000 đ/cặp.</i></li>
+<li><b>Ultra Protection Anti-Virus AG+, 1.60 AS Ultra</b>: lớp ion bạc Ag+ kháng virus. <i>Giá: 1.290.000 đ/cặp.</i></li>
+<li><b>Ultra Protection Anti-Virus AG+, 1.67 AS Ultra</b>: hãng nêu chống trầy gấp 2 lần tròng thường. <i>Giá: 1.600.000 đ/cặp.</i></li>
+</ul>
+<p class="status">Giá theo bảng 05-2026, áp dụng cho gọng khung, cước hoặc khoan.</p>
+<h4>Khách cần gì → nhớ dòng nào</h4>
+<div class="wrap"><table>
+<tr><th>Khách</th><th>Nhớ dòng</th></tr>
+<tr><td>Cận nặng, muốn tròng mỏng</td><td>UV3G 1.74</td></tr>
+<tr><td>Cận vừa, ngân sách vừa, cần kháng khuẩn</td><td>AG+ 1.60 hoặc 1.67</td></tr>
+</table></div>
+</div>
+
+<div class="card brand-card">
+<div class="eyebrow">Hãng 5 · Nhật Bản</div>
+<h3>Nikon</h3>
+<p class="thanchu"><b>Thần chú:</b> chưa có tài liệu, chưa dạy thuộc.</p>
+<p class="muted">Tài liệu Nikon chưa có trong thư mục nên không liệt kê dòng sản phẩm để tránh thông tin sai. Cần đối chiếu tài liệu hiện hành trước khi tư vấn.</p>
+</div>
+
+</div>
+`;
+MODULES.find(m => m.id === "m5").lessons = BRAND_LESSONS;
 const ALL_Q = MODULES.flatMap(m => m.quiz.map(q => Object.assign({}, q, {mid:m.id})));
 const VIEWS = [["trang-chu","Lộ trình & mức độ"]].concat(MODULES.map(m => [m.id, m.short]), [["thu-thach","7. Thử thách tình huống"],["tu-van","Công cụ gợi ý"],["bai-thi","Bài thi tổng"]]);
 const app = document.getElementById("app");
