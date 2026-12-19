@@ -131,6 +131,22 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .brand-card .thanchu{background:#FFF7E6;border-radius:12px;padding:9px 12px;margin:6px 0 4px;font-size:15px}
 .brand-card .wrap{margin-top:4px}
 .brand-card table th,.brand-card table td{font-size:14px}
+.pickbtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.pb{border:1px solid #BFD7F0;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.pb:hover{transform:translateY(-1px)}
+.pb.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pick-card{background:var(--bg);border-radius:16px;padding:12px 14px;margin:8px 0;animation:fadeUp .45s both;animation-delay:calc(var(--i) * 80ms)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ai{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;background:#0B2545;color:#fff;border-radius:6px;padding:2px 7px;vertical-align:middle}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:10px 0 18px}
+.flipc{perspective:900px;height:130px;cursor:pointer}
+.flipc-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flipc.on .flipc-in{transform:rotateY(180deg)}
+.flipc-f,.flipc-b{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);background:#fff}
+.flipc-f b{font-size:18px;color:var(--ink)}
+.flipc-f span{font-size:12px;color:var(--muted);margin-top:4px}
+.flipc-b{transform:rotateY(180deg);background:var(--accent);color:#fff;font-weight:700;font-size:14px;border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.pick-card{animation:none}.flipc-in{transition:none}}
 </style>
 </head>
 <body>
@@ -512,6 +528,24 @@ const SCENARIOS = [
 /* Bài 5 được trình bày lại theo kiểu dễ thuộc: thần chú, nhóm dòng, bảng "khách cần gì → nhớ dòng nào" */
 const BRAND_LESSONS = `
 <div class="tip warn"><b>Lưu ý:</b> thông tin lấy từ tài liệu hãng trong thư mục, chủ yếu là tài liệu 2026. Đây là lời quảng cáo của hãng. Trước khi cam kết với khách về tên dòng, tính năng hay giá, hãy đối chiếu với đại lý. Nikon chưa có tài liệu nên chưa được xác minh.</div>
+<div class="card">
+<h3 style="margin-top:0">Bấm để xem: hãng nào có gì?</h3>
+<div class="pickbtns">
+<button class="pb" onclick="brandPick('don',this)">Đơn tròng</button>
+<button class="pb" onclick="brandPick('da',this)">Đa tròng</button>
+<button class="pb" onclick="brandPick('phu',this)">Lớp phủ</button>
+<button class="pb" onclick="brandPick('doi',this)">Đổi màu</button>
+<button class="pb" onclick="brandPick('tre',this)">Trẻ đang cận</button>
+</div>
+<div id="brandPickOut"><p class="status">Chọn một mục ở trên để xem hãng nào có dòng thuộc mục đó. Nhãn AI đánh dấu dòng có tích hợp trí tuệ nhân tạo, theo tài liệu hãng.</p></div>
+</div>
+<h3>Bấm thẻ: mỗi hãng nổi tiếng về gì?</h3>
+<div class="flipgrid">
+<div class="flipc" onclick="this.classList.toggle('on')"><div class="flipc-in"><div class="flipc-f"><b>Essilor</b><span>Chạm để xem</span></div><div class="flipc-b">Varilux (đa tròng) và Crizal (lớp phủ)</div></div></div>
+<div class="flipc" onclick="this.classList.toggle('on')"><div class="flipc-in"><div class="flipc-f"><b>Zeiss</b><span>Chạm để xem</span></div><div class="flipc-b">Tính tròng theo tâm xoay mắt (SmartView) và lớp phủ DuraVision</div></div></div>
+<div class="flipc" onclick="this.classList.toggle('on')"><div class="flipc-in"><div class="flipc-f"><b>Rodenstock</b><span>Chạm để xem</span></div><div class="flipc-b">Đo mắt từng người (B.I.G.) và lớp phủ Solitaire LayR</div></div></div>
+<div class="flipc" onclick="this.classList.toggle('on')"><div class="flipc-in"><div class="flipc-f"><b>Megane</b><span>Chạm để xem</span></div><div class="flipc-b">Tròng mỏng cho cận nặng (UV3G 1.74) và lớp phủ kháng virus Ag+</div></div></div>
+</div>
 <h3>Cách học thuộc</h3>
 <ol>
 <li>Học mỗi ngày một hãng. Đọc <b>thần chú</b> trước, rồi nhớ các nhóm.</li>
@@ -679,6 +713,41 @@ const BRAND_LESSONS = `
 </div>
 `;
 MODULES.find(m => m.id === "m5").lessons = BRAND_LESSONS;
+
+/* Dữ liệu cho nút lọc hãng. Chỉ ghi những gì có trong tài liệu hãng đã đọc. */
+const BRAND_FACTS = [
+  {n: "Essilor", ai: "Physio Extensee: phân tích hành vi nhìn gần bằng trí tuệ nhân tạo (theo hãng)", cats: {
+    don: "Eyezen Start, Plus, Pro, Max, Expert (chọn theo độ tuổi)",
+    da: "Varilux Liberty 3.0, XR Design, XR Track, Physio 3.0, Physio Extensee, Immersia",
+    phu: "Crizal Sapphire HR, Natural Look, Rock, Sun XProtect; Max AZ",
+    doi: "Transitions GEN S, Color Touch, Classic",
+    tre: "Stellest, Myopilux Max, Myopilux Plus"}},
+  {n: "Zeiss", ai: "", cats: {
+    don: "SmartLife đơn tròng; SmartLife Digital",
+    da: "SmartLife đa tròng; SmartLife Individual 3; SmartLife PRO",
+    phu: "DuraVision Platinum, Chrome, Gold, BlueProtect UV, AntiVirus Platinum UV; BlueGuard",
+    doi: "PhotoFusion X",
+    tre: "KSCT ZEISS (MyoActive)"}},
+  {n: "Rodenstock", ai: "B.I.G. NORM: tính tròng bằng AI khi không có máy đo DNEye (theo tài liệu)", cats: {
+    don: "Mono, Mono+",
+    da: "B.I.G. EXACT, B.I.G. NORM, Impression, Multigressiv, Progressiv Life; Ergo (văn phòng)",
+    phu: "Solitaire LayR, LayR Balance, LayR Road, LayR Sun, Protect Plus 2, Lite",
+    doi: "Colormatic X, Colormatic Dark",
+    tre: "MyCon 2"}},
+  {n: "Megane", ai: "", cats: {
+    don: "AS Ultra 1.60, AS Ultra 1.67, UV3G 1.74 Double AS",
+    phu: "Ultra Protection Anti-Virus AG+ (ion bạc kháng virus)"}}
+];
+const BRAND_CAT_NAME = {don: "Đơn tròng", da: "Đa tròng", phu: "Lớp phủ", doi: "Đổi màu", tre: "Trẻ đang cận"};
+function brandPick(c, btn){
+  document.querySelectorAll(".pb").forEach(b => b.classList.toggle("on", b === btn));
+  const list = BRAND_FACTS.filter(b => b.cats[c]);
+  const missing = BRAND_FACTS.filter(b => !b.cats[c]).map(b => b.n);
+  let html = '<p class="status" style="margin:4px 0 6px"><b>' + BRAND_CAT_NAME[c] + '</b>: ' + list.length + ' hãng có dòng trong tài liệu</p>';
+  html += list.map((b, i) => '<div class="pick-card" style="--i:' + i + '"><div><b>' + b.n + '</b>' + (b.ai ? '<span class="ai">AI</span>' : '') + '</div><p style="margin:4px 0 0">' + b.cats[c] + '</p>' + (b.ai ? '<p class="status" style="margin:4px 0 0">' + b.ai + '</p>' : '') + '</div>').join("");
+  if (missing.length) html += '<p class="status">Chưa có dữ liệu ' + BRAND_CAT_NAME[c].toLowerCase() + ' trong tài liệu: ' + missing.join(", ") + '. Không hiển thị để tránh thông tin sai.</p>';
+  document.getElementById("brandPickOut").innerHTML = html;
+}
 const ALL_Q = MODULES.flatMap(m => m.quiz.map(q => Object.assign({}, q, {mid:m.id})));
 const VIEWS = [["trang-chu","Lộ trình & mức độ"]].concat(MODULES.map(m => [m.id, m.short]), [["thu-thach","7. Thử thách tình huống"],["tu-van","Công cụ gợi ý"],["bai-thi","Bài thi tổng"]]);
 const app = document.getElementById("app");
