@@ -116,6 +116,15 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
  .card{border-radius:20px;padding:16px}
  .btn{width:100%}
 }
+.formrow label.f input,.formrow label.f select{width:100%}
+.chkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 16px}
+.chk2{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer;padding:4px 0}
+.chk2 input{margin-top:4px;width:17px;height:17px;flex:none}
+.tag2{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:#EEF6FF;color:var(--accent);margin:0 6px 6px 0}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.adv-grid .card{margin:0}
+.adv-item ul{padding-left:20px;margin:6px 0}
+.adv-item li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -618,58 +627,187 @@ function thuThachHTML(){
     SCENARIOS.map(sc => scenarioHTML(sc)).join("");
 }
 
+const ADV_NEEDS = [
+  ["may", "Làm máy tính, nhìn màn hình nhiều"],
+  ["lai", "Lái xe, nhất là ban đêm"],
+  ["nang", "Ra ngoài nắng nhiều, ra vào liên tục"],
+  ["bien", "Đi biển, câu cá, chói mặt nước"],
+  ["thethao", "Thể thao, hoạt động mạnh, dễ va chạm"],
+  ["sach", "Đọc sách, viết, làm việc gần (thủ công, sửa chữa)"],
+  ["moi", "Mắt hay mỏi khi nhìn gần lâu"],
+  ["lan1", "Lần đầu đeo đa tròng, sợ chóng mặt"],
+  ["lamau", "Ngại tròng có viền màu khi nhìn lệch"],
+  ["tray", "Hay bị trầy, bám vân tay, bám nước"],
+  ["mua", "Đi mưa, nhiều bụi, hay phải lau kính"],
+  ["kh", "Muốn lớp kháng khuẩn (theo hãng)"],
+  ["phu", "Chỉ cần kính dự phòng, đơn giản"]
+];
+const ADV_FLAGS = [
+  ["dau", "Đau mắt, đỏ mắt, nhìn mờ hoặc nhìn đôi đột ngột"],
+  ["tang", "Độ tăng nhanh trong thời gian ngắn (trên 1.00 D)"],
+  ["cu", "Đơn đã trên 2 năm chưa khám lại (cần khám trước khi chốt)"]
+];
+
 function advisorHTML(){
-  const opt = (arr) => arr.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join("");
-  return '<h2>Công cụ gợi ý</h2>' +
-    '<p class="muted">Đây là công cụ tham khảo cho lúc bạn thực tập tư vấn. Trả lời 4 câu về khách, công cụ gợi ý theo quy tắc đã học. Không thay thế việc đo mắt và kiểm tra đơn.</p>' +
-    '<div class="card"><div class="formrow">' +
-    '<label class="f">Độ tuổi<select id="s-tuoi">' + opt([["duoi40","Dưới 40 tuổi"],["tren40","Từ 40 tuổi trở lên"]]) + '</select></label>' +
-    '<label class="f">Mức độ cận/viễn<select id="s-deg">' + opt([["khong","Không cận, không viễn"],["nhe","Nhẹ (dưới 3 độ)"],["vua","Vừa (3 đến 6 độ)"],["nang","Nặng (trên 6 độ)"]]) + '</select></label>' +
-    '<label class="f">Nhu cầu chính<select id="s-dung">' + opt([["maytinh","Làm máy tính, điện thoại nhiều"],["laixe","Hay lái xe ban đêm"],["bien","Đi biển, câu cá, nắng nhiều"],["thethao","Chơi thể thao"],["treem","Trẻ em"],["sach","Chủ yếu đọc sách, ít màn hình"]]) + '</select></label>' +
-    '<label class="f">Ngân sách<select id="s-budget">' + opt([["thap","Tiết kiệm"],["vua","Vừa phải"],["cao","Cao cấp"]]) + '</select></label>' +
-    '</div><div class="row"><button class="btn" data-act="advise">Gợi ý</button></div></div>' +
+  const num = (id, label, ph, min, max, step, hint) => '<label class="f"><span>' + label + '</span><input id="' + id + '" type="number" placeholder="' + ph + '" min="' + min + '" max="' + max + '" step="' + step + '" inputmode="decimal"><span class="status">' + hint + '</span></label>';
+  const chks = (name, list) => list.map(o => '<label class="chk2"><input type="checkbox" name="' + name + '" value="' + o[0] + '"> ' + esc(o[1]) + '</label>').join("");
+  return '<div class="eyebrow">Công cụ tham khảo</div><h2>Công cụ gợi ý cho khách</h2>' +
+    '<p class="muted">Nhập thông tin khách, công cụ sẽ gợi ý chiết suất, loại tròng, lớp phủ và phương án. Mỗi khách khác nhau, nên luôn đối chiếu với đơn và đo mắt thực tế trước khi chốt.</p>' +
+    '<div class="card"><h3 style="margin-top:0">1. Khách và đơn kính</h3><div class="formrow">' +
+    num("a-tuoi", "Tuổi khách", "VD: 16, 45, 70", 1, 100, 1, "Bắt buộc") +
+    num("a-cau", "Độ cầu mạnh nhất (SPH, không kể dấu)", "VD: 4.50", 0, 20, 0.25, "0 nếu không cận, không viễn") +
+    '<label class="f"><span>Dấu của độ cầu</span><select id="a-dau"><option value="can">Cận (−)</option><option value="vien">Viễn (+)</option></select><span class="status">Bỏ qua nếu độ cầu là 0</span></label>' +
+    num("a-cyl", "Độ loạn (CYL, không kể dấu)", "VD: 0.75", 0, 6, 0.25, "0 nếu không loạn") +
+    num("a-add", "ADD (độ nhìn gần)", "VD: 2.00", 0, 4, 0.25, "0 nếu không có. Thường gặp từ khoảng 40 tuổi") +
+    '<label class="f"><span>Kiểu gọng khách chọn</span><select id="a-gong"><option value="nho">Gọng nhỏ, mảnh</option><option value="vua" selected>Gọng vừa</option><option value="lon">Gọng lớn</option><option value="khoan">Gọng khoan ốc hoặc không viền</option></select></label>' +
+    '<label class="f"><span>Ngân sách</span><select id="a-budget"><option value="thap">Tiết kiệm</option><option value="vua" selected>Vừa phải</option><option value="cao">Cao cấp</option></select></label>' +
+    '</div></div>' +
+    '<div class="card"><h3 style="margin-top:0">2. Nhu cầu và nỗi đau của khách</h3><p class="status">Chọn tất cả điều đúng. Có thể chọn nhiều.</p><div class="chkgrid">' + chks("adv-need", ADV_NEEDS) + '</div></div>' +
+    '<div class="card"><h3 style="margin-top:0">3. Dấu hiệu cần chú ý</h3><div class="chkgrid">' + chks("adv-flag", ADV_FLAGS) + '</div><p class="status">Chỉ tích nếu khách có. Hai dấu hiệu đầu là cờ đỏ: công cụ dừng tư vấn tròng và khuyên khám trước.</p></div>' +
+    '<div class="row"><button class="btn" data-act="advise">Gợi ý cho khách này</button></div>' +
     '<div id="adv-out"></div>';
 }
 
-function advise(v){
-  const out = [];
+function readAdvisor(){
+  const val = id => document.getElementById(id).value;
+  const picked = name => Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(b => b.value);
+  return {
+    tuoi: parseFloat(val("a-tuoi")),
+    cau: Math.abs(parseFloat(val("a-cau")) || 0),
+    dau: val("a-dau"),
+    cyl: Math.abs(parseFloat(val("a-cyl")) || 0),
+    add: Math.abs(parseFloat(val("a-add")) || 0),
+    gong: val("a-gong"),
+    budget: val("a-budget"),
+    needs: picked("adv-need"),
+    flags: picked("adv-flag")
+  };
+}
+function powerLevel(eq){
+  if (eq === 0) return "không cận, không viễn";
+  if (eq <= 2) return "nhẹ";
+  if (eq <= 4) return "vừa";
+  if (eq <= 6) return "nặng";
+  return "rất nặng";
+}
+function ageGroup(t){
+  if (t < 12) return "Trẻ em";
+  if (t < 18) return "Thiếu niên";
+  if (t < 40) return "Người trẻ";
+  if (t < 50) return "Trung niên";
+  return "Người lớn tuổi";
+}
+function advCard(title, body){ return '<div class="card adv-item"><h3 style="margin-top:0">' + esc(title) + '</h3>' + body + '</div>'; }
+function ulist(items){ return '<ul>' + items.map(i => '<li>' + esc(i) + '</li>').join("") + '</ul>'; }
+
+function runAdvisor(){
+  const a = readAdvisor();
+  if (isNaN(a.tuoi) || a.tuoi < 1 || a.tuoi > 100) {
+    return '<div class="card"><p style="color:var(--bad);font-weight:700;margin:0">Nhập tuổi khách (từ 1 đến 100) để công cụ gợi ý.</p></div>';
+  }
+  const has = k => a.needs.includes(k);
+  if (a.flags.some(f => f === "dau" || f === "tang")) {
+    return '<div class="card" style="border-color:var(--bad)"><h3 style="margin-top:0;color:var(--bad)">Dừng tư vấn tròng</h3><p style="margin:0">Khách có dấu hiệu cần khám trước. Mời khách khám bác sĩ mắt. Chưa nên cắt kính mới lúc này.</p></div>';
+  }
+
+  const can = a.dau === "can" && a.cau > 0;
+  const eq = a.cau + a.cyl / 2;
+  const level = powerLevel(eq);
+  const kid = a.tuoi < 18;
+  const presb = a.add > 0;
+  const sport = has("thethao");
+
+  // Chiết suất theo độ và nhu cầu bền
   let idx;
-  if (v.dung === "treem" || v.dung === "thethao") idx = "Polycarbonate (khoảng 1.59) hoặc Trivex (khoảng 1.53): bền, chịu va đập tốt.";
-  else if (v.deg === "nang") idx = "Chiết suất cao, khoảng 1.67 hoặc 1.74, để tròng mỏng và nhẹ hơn.";
-  else if (v.deg === "vua") idx = "Chiết suất khoảng 1.60 hoặc 1.67.";
-  else if (v.deg === "nhe") idx = "Chiết suất thường, khoảng 1.50 hoặc 1.56, tiết kiệm.";
-  else idx = "Không bắt buộc chiết suất cao. Chọn theo độ bền và ngân sách.";
-  out.push(["Chất liệu & chiết suất", idx]);
+  if (kid || sport) idx = "Polycarbonate (khoảng 1.59) hoặc Trivex (1.53): bền, chịu va đập tốt.";
+  else if (eq <= 2) idx = "1.50 hoặc 1.56: nhẹ, tiết kiệm.";
+  else if (eq <= 4) idx = "1.60: cân bằng giữa mỏng và giá.";
+  else if (eq <= 6) idx = "1.67: mỏng rõ, có thể có viền màu nhẹ khi nhìn lệch.";
+  else idx = "1.74 nếu ngân sách cho phép, nếu không thì 1.67. Nói rõ đánh đổi về giá và viền màu.";
+  const idxNotes = [];
+  if (a.gong === "lon" && eq > 2) idxNotes.push("Gọng lớn làm tròng dày ở rìa: nên chọn chiết suất cao hơn một bậc, hoặc đổi gọng nhỏ vừa mặt.");
+  if (a.gong === "khoan") idxNotes.push("Gọng khoan ốc hoặc không viền: nên dùng từ 1.60 trở lên để tròng chắc, và hỏi xưởng về vị trí khoan.");
 
-  let loai;
-  if (v.tuoi === "duoi40") loai = "Đơn tròng. Nếu khách có loạn thị, chọn đơn tròng có thông số loạn.";
-  else if (v.dung === "maytinh") loai = "Tròng văn phòng, hoặc đa tròng nếu khách cần nhìn xa thường xuyên.";
-  else loai = "Đa tròng. Báo khách cần 1 đến 2 tuần làm quen.";
-  if (v.tuoi === "tren40" && v.budget === "thap") loai += " Nếu ngân sách rất hạn chế, có thể gợi ý thêm kính đọc riêng.";
-  out.push(["Loại tròng", loai]);
+  // Loại tròng theo tuổi, ADD và nhu cầu
+  let cat;
+  if (kid && can) cat = "kid";
+  else if (presb && has("sach") && !has("may") && !has("lai") && !has("lan1") && a.budget === "thap") cat = "reading";
+  else if (presb && has("may") && !has("lai")) cat = "office";
+  else if (presb) cat = "prog";
+  else cat = "single";
+  const LENS = {
+    kid: "Đơn tròng cho trẻ đang cận. Nếu bác sĩ mắt đồng ý, có thể cân nhắc tròng làm chậm tiến triển. Trẻ cần tái khám định kỳ.",
+    reading: "Kính đọc đơn tròng theo ADD, vì khách chủ yếu đọc sách. Không cần ép đa tròng.",
+    office: "Tròng văn phòng, tối ưu cho màn hình gần. Không dùng để lái xe. Nếu khách có lái xe, cần thêm kính nhìn xa.",
+    prog: "Đa tròng. Báo khách cần 1 đến 2 tuần làm quen. Dặn khách quay đầu thay vì đảo mắt sang hai bên.",
+    single: "Đơn tròng" + (a.cyl > 0 ? ", có thông số loạn (CYL và AXIS)" : "") + "."
+  };
+  const lensNotes = [];
+  if (cat === "prog" && has("lai")) lensNotes.push("Khách hay lái xe: chọn dòng có vùng nhìn xa rộng, không dùng tròng văn phòng để lái.");
+  if (cat === "prog" && has("lan1")) lensNotes.push("Khách lần đầu đeo đa tròng: chọn dòng có hành lang nhìn rộng và hẹn kiểm tra lại sau một tuần.");
+  if (cat === "single" && a.tuoi >= 40) lensNotes.push("Khách từ 40 tuổi nhưng đơn không có ADD: kiểm tra lại đơn, vì có thể khách đang bắt đầu lão thị.");
+  if (has("phu") && a.budget !== "thap") lensNotes.push("Khách cần kính dự phòng: phương án tiết kiệm là đủ, không cần ép cao cấp.");
 
-  const lp = ["Chống trầy và chống phản xạ (AR) là lựa chọn nền, nên có cho hầu hết khách"];
-  if (v.dung === "laixe") lp.push("Nhấn mạnh AR để giảm lóa đèn ban đêm");
-  if (v.dung === "maytinh") lp.push("AR giảm lóa màn hình. Chống ánh sáng xanh có thể cân nhắc, nhưng nói rõ lợi ích còn hạn chế");
-  if (v.dung === "bien") lp.push("Tròng phân cực hoặc râm, giảm chói từ mặt nước và mặt đường");
-  if (v.dung === "sach") lp.push("Đổi màu nếu khách hay đi ra nắng, nếu không thì không cần");
-  out.push(["Lớp phủ & tròng đặc biệt", lp.join(". ") + "."]);
+  // Lớp phủ: nên có, cân nhắc, tránh hoặc nói rõ
+  const coatOK = ["Chống trầy (lớp nền)", "UV400 (chặn tia cực tím)"];
+  const coatMaybe = [];
+  const coatAvoid = [];
+  if (has("lai") || has("may")) coatOK.push("AR chống phản quang: giảm lóa đèn và màn hình, tròng trong hơn");
+  else if (has("moi")) coatMaybe.push("AR chống phản quang: giảm lóa khi nhìn lâu");
+  if (has("tray") || has("mua")) coatOK.push("Kỵ nước, kỵ dầu: dễ lau, ít bám vân tay");
+  if (has("may") || has("moi")) coatMaybe.push("Lọc ánh sáng xanh: nói rõ lợi ích còn hạn chế, không hứa hết mỏi mắt");
+  if (has("nang")) coatMaybe.push("Tròng đổi màu: nhạt hơn khi ngồi trong ô tô vì kính chắn gió cản UV");
+  if (has("bien")) coatMaybe.push("Tròng phân cực: giảm chói mặt nước, nhưng có thể làm tối màn hình và đồng hồ xe");
+  if (has("lamau")) coatMaybe.push("Chiết suất cao có thể có viền màu rõ hơn khi nhìn lệch: nói rõ đánh đổi");
+  if (has("kh")) coatMaybe.push("Kháng khuẩn theo hãng: là tùy chọn, không thay việc vệ sinh");
+  if (has("lai")) coatAvoid.push("Tròng đổi màu đậm hoặc râm khi lái đêm: làm tối đúng lúc cần sáng");
 
-  let hang;
-  if (v.budget === "thap") hang = "Chọn dòng tầm trung của các hãng. So sánh 2 đến 3 báo giá để khách thấy lựa chọn.";
-  else if (v.budget === "vua") hang = "Essilor, Nikon hoặc Rodenstock đều có dòng tầm trung và tầm cao để tư vấn.";
-  else hang = "Zeiss, Rodenstock, hoặc dòng cao cấp của Essilor, nếu khách cần đo và thiết kế cá nhân hóa.";
-  if (v.deg === "nang") hang += " Megane UV3G 1.74 Double AS là lựa chọn mỏng cho cận nặng, giá 3.800.000 vnd/cặp, dải độ theo bảng 05-2026.";
-  else if (v.budget === "thap" || v.budget === "vua") hang += " Nếu khách cần chống virus và chống UV, ánh sáng xanh: Megane AG+ 1.60 AS Ultra (1.290.000 vnd/cặp) hoặc 1.67 AS Ultra (1.600.000 vnd/cặp).";
-  if (v.tuoi === "tren40" && v.budget !== "thap") hang += " Rodenstock B.I.G. NORM nếu khách cần đa tròng cá nhân hóa theo đo mắt.";
-  if (v.dung === "maytinh") hang += " Rodenstock Ergo (Book, PC, Room) cho công việc máy tính. Loại này không dùng để lái xe.";
-  hang += " Đối chiếu tên dòng và giá hiện hành trước khi báo khách.";
-  out.push(["Hãng gợi ý", hang]);
+  // Phương án theo ngân sách: mỗi cấp một gợi ý theo loại tròng
+  const PICK = {
+    kid: ["Đơn tròng polycarbonate, đo kỹ", "Đơn tròng polycarbonate có lớp chống trầy", "Essilor Stellest, Zeiss KSCT ZEISS hoặc Rodenstock MyCon 2, theo chỉ định bác sĩ mắt"],
+    reading: ["Kính đọc đơn tròng theo ADD", "Kính đọc đơn tròng có lớp chống trầy và AR", "Kính đọc đơn tròng với lớp phủ cao cấp"],
+    office: ["Essilor Essentials Home and Work", "Essilor Varilux Immersia Mid hoặc Rodenstock Ergo PC", "Zeiss SmartLife Digital hoặc Rodenstock Ergo Room"],
+    prog: ["Essilor Essentials Everyday Plus hoặc Active Plus", "Essilor Varilux Liberty 3.0 hoặc Comfort Max; Rodenstock Progressiv Life; Zeiss SmartLife đa tròng", "Essilor Varilux Physio Extensee; Zeiss SmartLife Individual 3; Rodenstock B.I.G. NORM hoặc EXACT"],
+    single: [eq <= 4 ? "Megane AS Ultra 1.60 (1.290.000 đ/cặp)" : "Megane AS Ultra 1.67 (1.600.000 đ/cặp)", "Megane AS Ultra 1.67 (1.600.000 đ/cặp) hoặc Essilor Eyezen Plus", "Zeiss SmartLife đơn tròng; Rodenstock Mono+" + (eq > 6 ? "; Megane UV3G 1.74 Double AS (3.800.000 đ/cặp)" : "")]
+  };
+  const tiers = a.budget === "thap" ? [["Tiết kiệm", 0]] : a.budget === "vua" ? [["Tiêu chuẩn", 0], ["Nâng cấp", 1]] : [["Nâng cấp", 1], ["Cao cấp", 2]];
+  const prodHTML = tiers.map(t => '<p style="margin:8px 0 2px"><b>' + t[0] + ':</b> ' + esc(PICK[cat][t[1]]) + '</p>').join("");
 
-  if (v.dung === "treem" && v.deg !== "khong") out.push(["Kiểm soát cận thị cho trẻ", "Có thể cân nhắc tròng làm chậm tiến triển cận thị: Essilor Stellest, Zeiss KSCT (MyoActive), Rodenstock MyCon 2. Nói với phụ huynh đây là giải pháp làm chậm tiến triển, không phải chữa khỏi, và cần tái khám định kỳ với bác sĩ mắt."]);
-  out.push(["Trước khi chốt", "Kiểm tra PD, chiều cao đo và đơn mới nhất. Nếu đơn đã trên 1 đến 2 năm, khuyên khách khám lại mắt."]);
-  out.push(["Lời nói mẫu", "\"Anh/chị hay làm việc gì nhiều nhất? Dựa vào nhu cầu đó, em đề xuất loại tròng này, vì lý do này. Em sẽ kiểm tra lại số đo trước khi làm.\""]);
-  return out;
+  // Việc cần làm trước khi chốt
+  const checks = ["Đo PD và đối chiếu lại đơn mới nhất"];
+  if (cat === "prog" || cat === "office") checks.push("Đo chiều cao đo khi khách đeo gọng thật, và kiểm tra gọng đủ cao cho vùng nhìn gần");
+  if (a.flags.includes("cu")) checks.push("Đơn đã trên 2 năm: khám lại trước khi đặt");
+  if (kid) checks.push("Trẻ cần bác sĩ mắt xác nhận trước khi chọn tròng kiểm soát cận, và tái khám định kỳ");
+  if (eq > 6) checks.push("Độ rất nặng: đo lại kỹ trước khi đặt, và hỏi xưởng về dải độ của tròng đã chọn");
+  if (a.gong === "khoan") checks.push("Gọng khoan ốc: hỏi xưởng về vị trí khoan và chiết suất tối thiểu");
+
+  const LENS_SHORT = { kid: "tròng cho bé", reading: "kính đọc đơn tròng", office: "tròng văn phòng", prog: "đa tròng", single: "đơn tròng" };
+  const script = cat === "kid"
+    ? "Bé đang tăng độ, em đề xuất " + LENS_SHORT.kid + " phù hợp. Đây là giải pháp làm chậm tiến triển, không chữa khỏi. Mình cần bác sĩ mắt xác nhận nhé."
+    : "Anh/chị hay làm việc gì nhiều nhất? Dựa vào đó em đề xuất " + LENS_SHORT[cat] + ", và em sẽ kiểm tra lại số đo trước khi làm.";
+  const avoid = ["Hứa khỏi cận hoặc khỏi loạn", "Hứa không bao giờ mỏi mắt, hoặc nói lọc ánh sáng xanh chắc chắn giúp khỏe mắt", "Nói tròng văn phòng dùng được để lái xe", "Hứa tròng đổi màu sẽ đen trong ô tô", "Báo giá trước khi khách hiểu đánh đổi"];
+
+  const chips = [ageGroup(a.tuoi) + ", " + a.tuoi + " tuổi"];
+  if (a.cau > 0) chips.push("Độ " + (a.dau === "can" ? "cận" : "viễn") + " " + level + " (~" + eq.toFixed(2) + " D)");
+  else chips.push("Không cận, không viễn");
+  chips.push(a.add > 0 ? "ADD +" + a.add.toFixed(2) : "Không có ADD");
+  if (a.cyl > 0) chips.push("Loạn " + a.cyl.toFixed(2));
+  a.needs.forEach(k => { const f = ADV_NEEDS.find(n => n[0] === k); if (f) chips.push(f[1]); });
+
+  const coatBody = '<p style="margin:0 0 4px"><b>Nên có</b></p>' + ulist(coatOK) +
+    (coatMaybe.length ? '<p style="margin:10px 0 4px"><b>Cân nhắc</b></p>' + ulist(coatMaybe) : "") +
+    (coatAvoid.length ? '<p style="margin:10px 0 4px"><b>Tránh hoặc nói rõ</b></p>' + ulist(coatAvoid) : "");
+
+  return '<div class="card">' + chips.map(c => '<span class="tag2">' + esc(c) + '</span>').join("") + '</div>' +
+    '<div class="adv-grid">' +
+    advCard("Chiết suất", '<p style="margin:0">' + esc(idx) + '</p>' + (idxNotes.length ? ulist(idxNotes) : "")) +
+    advCard("Loại tròng", '<p style="margin:0">' + esc(LENS[cat]) + '</p>' + (lensNotes.length ? ulist(lensNotes) : "")) +
+    advCard("Lớp phủ", coatBody) +
+    advCard("Phương án cho khách", prodHTML + '<p class="status">Tên dòng theo tài liệu hãng đã đọc. Đối chiếu bảng giá hiện hành trước khi báo khách. Bảng giá Megane áp dụng cho gọng khung, cước hoặc khoan.</p>') +
+    advCard("Trước khi chốt", ulist(checks)) +
+    advCard("Lời nói mẫu", '<p style="margin:0;font-style:italic">' + esc(script) + '</p>') +
+    advCard("Không nên hứa", ulist(avoid)) +
+    '</div><p class="status" style="margin-top:14px">Công cụ theo quy tắc chung để tham khảo. Quyết định cuối cùng dựa trên đo mắt và đơn thực tế.</p>';
 }
 
 function examHTML(){
@@ -769,15 +907,7 @@ app.addEventListener("click", function(e){
     ui[b.dataset.s] = {answers: {}, checked: false};
     render();
   } else if (act === "advise") {
-    const v = {
-      tuoi: document.getElementById("s-tuoi").value,
-      deg: document.getElementById("s-deg").value,
-      dung: document.getElementById("s-dung").value,
-      budget: document.getElementById("s-budget").value
-    };
-    document.getElementById("adv-out").innerHTML = '<div class="card"><h3 style="margin-top:0">Gợi ý cho khách</h3>' +
-      advise(v).map(r => '<p style="margin:10px 0 2px"><b>' + esc(r[0]) + '</b></p><p style="margin:0">' + esc(r[1]) + '</p>').join("") +
-      '<p class="status" style="margin-top:14px">Đây là gợi ý theo quy tắc chung. Quyết định cuối cùng dựa trên đo mắt và đơn thực tế.</p></div>';
+    document.getElementById("adv-out").innerHTML = runAdvisor();
   }
 });
 
