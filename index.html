@@ -744,7 +744,8 @@ function brandPick(c, btn){
   const list = BRAND_FACTS.filter(b => b.cats[c]);
   const missing = BRAND_FACTS.filter(b => !b.cats[c]).map(b => b.n);
   let html = '<p class="status" style="margin:4px 0 6px"><b>' + BRAND_CAT_NAME[c] + '</b>: ' + list.length + ' hãng có dòng trong tài liệu</p>';
-  html += list.map((b, i) => '<div class="pick-card" style="--i:' + i + '"><div><b>' + b.n + '</b>' + (b.ai ? '<span class="ai">AI</span>' : '') + '</div><p style="margin:4px 0 0">' + b.cats[c] + '</p>' + (b.ai ? '<p class="status" style="margin:4px 0 0">' + b.ai + '</p>' : '') + '</div>').join("");
+  const aiOf = b => (c === "da" ? b.ai : "");
+  html += list.map((b, i) => '<div class="pick-card" style="--i:' + i + '"><div><b>' + b.n + '</b>' + (aiOf(b) ? '<span class="ai">AI</span>' : '') + '</div><p style="margin:4px 0 0">' + b.cats[c] + '</p>' + (aiOf(b) ? '<p class="status" style="margin:4px 0 0">' + aiOf(b) + '</p>' : '') + '</div>').join("");
   if (missing.length) html += '<p class="status">Chưa có dữ liệu ' + BRAND_CAT_NAME[c].toLowerCase() + ' trong tài liệu: ' + missing.join(", ") + '. Không hiển thị để tránh thông tin sai.</p>';
   document.getElementById("brandPickOut").innerHTML = html;
 }
